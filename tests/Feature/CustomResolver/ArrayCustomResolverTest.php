@@ -1,6 +1,6 @@
 <?php
 
-namespace Smpita\TypeAs\Tests\Resolvers\Base\CustomResolver;
+namespace Smpita\TypeAs\Tests\Feature\CustomResolver;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Smpita\TypeAs\Tests\Throwing;
+namespace Smpita\TypeAs\Tests\Feature\CustomException;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -9,7 +9,7 @@ use Smpita\TypeAs\Tests\Testing\Stubs\Exceptions\CustomExceptionStub;
 use Smpita\TypeAs\Tests\TestCase;
 use Smpita\TypeAs\TypeAs;
 
-class BoolTest extends TestCase
+class IntTest extends TestCase
 {
     #[Test]
     #[Group('smpita')]
@@ -18,7 +18,7 @@ class BoolTest extends TestCase
     {
         $rng = $this->faker->sentence();
 
-        $customMessage = 'resolved NULL with AsBool ' . $rng;
+        $customMessage = 'resolved NULL with AsInt ' . $rng;
         $customException = CustomExceptionStub::class;
         $this->expectException($customException);
         $this->expectExceptionMessage($customMessage);
@@ -26,15 +26,15 @@ class BoolTest extends TestCase
         // throw a custom exception and message with sprintf formatting
         $customErrorFormat = 'resolved %s with %s ' . $rng;
         TypeAs::onError($customErrorFormat, $customException)
-            ->bool(null);
+            ->int(null);
 
         // it should not persist to the subsequent exception handling
-        $defaultMessage = 'Resolution error converting NULL [AsBool]';
+        $defaultMessage = 'Resolution error converting NULL [AsInt]';
         $defaultException = TypeAsResolutionException::class;
         $this->expectException($defaultException);
         $this->expectExceptionMessage($defaultMessage);
 
-        TypeAs::bool(null);
+        TypeAs::int(null);
     }
 
     #[Test]
@@ -42,14 +42,14 @@ class BoolTest extends TestCase
     #[Group('typeas')]
     public function test_can_handle_custom_exception_without_message(): void
     {
-        $defaultMessage = 'Resolution error converting NULL [AsBool]';
+        $defaultMessage = 'Resolution error converting NULL [AsInt]';
         $customException = CustomExceptionStub::class;
         $this->expectException($customException);
         $this->expectExceptionMessage($defaultMessage);
 
         // throw a custom exception
         TypeAs::onError(exception: $customException)
-            ->bool(null);
+            ->int(null);
     }
 
     #[Test]
@@ -59,7 +59,7 @@ class BoolTest extends TestCase
     {
         $rng = $this->faker->sentence();
 
-        $customMessage = 'resolved NULL with AsBool ' . $rng;
+        $customMessage = 'resolved NULL with AsInt ' . $rng;
         $defaultException = TypeAsResolutionException::class;
         $this->expectException($defaultException);
         $this->expectExceptionMessage($customMessage);
@@ -67,7 +67,7 @@ class BoolTest extends TestCase
         // throw a custom message with sprintf formatting
         $customErrorFormat = 'resolved %s with %s ' . $rng;
         TypeAs::onError($customErrorFormat)
-            ->bool(null);
+            ->int(null);
     }
 
     #[Test]
@@ -77,16 +77,16 @@ class BoolTest extends TestCase
     {
         $customMessage = $this->faker->sentence();
         $customException = CustomExceptionStub::class;
-        $defaultMessage = 'Resolution error converting NULL [AsBool]';
+        $defaultMessage = 'Resolution error converting NULL [AsInt]';
         $defaultException = TypeAsResolutionException::class;
 
         TypeAs::onError($customMessage, $customException)
-            ->bool(false);
+            ->int(0);
 
         // it should not persist to the subsequent exception handling
         $this->expectException($defaultException);
         $this->expectExceptionMessage($defaultMessage);
 
-        TypeAs::bool(null);
+        TypeAs::int(null);
     }
 }

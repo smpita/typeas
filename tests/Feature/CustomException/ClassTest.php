@@ -1,6 +1,6 @@
 <?php
 
-namespace Smpita\TypeAs\Tests\Throwing;
+namespace Smpita\TypeAs\Tests\Feature\CustomException;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
