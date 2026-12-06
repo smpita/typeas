@@ -15,16 +15,11 @@ trait ForwardsString
      */
     public static function string(mixed $value, ?string $default = null, ?StringResolver $resolver = null): string
     {
-        return static::getInstance()->string(value: $value, default: $default, resolver: $resolver);
+        return static::instance()->string(value: $value, default: $default, resolver: $resolver);
     }
 
     public static function nullableString(mixed $value, ?string $default = null, ?StringResolver $resolver = null): ?string
     {
-        return static::getInstance()->nullableString(value: $value, default: $default, resolver: $resolver);
-    }
-
-    public static function setStringResolver(?StringResolver $resolver): void
-    {
-        static::getInstance()->resolvers()->setStringResolver($resolver);
+        return static::instance()->nullableString(value: $value, default: $default, resolver: $resolver);
     }
 }

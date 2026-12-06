@@ -9,14 +9,14 @@ trait HandlesTypeFactory
 {
     protected static TypeFactory $instance;
 
-    public static function useDefaultResolvers(): void
+    protected static function instance(): TypeFactory
     {
-        static::getInstance()->useDefaultResolvers();
+        return static::$instance ??= new TypeFactory();
     }
 
     public static function getInstance(): TypeFactory
     {
-        return static::$instance ??= new TypeFactory();
+        return clone static::instance();
     }
 
     /**

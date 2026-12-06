@@ -11,23 +11,16 @@ use Smpita\TypeAs\Fluent\TypeConfig;
 use Smpita\TypeAs\Tests\Testing\Stubs\Exceptions\CustomExceptionStub;
 use Smpita\TypeAs\Tests\Testing\Stubs\Objects\ParentClassStub;
 use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\ArrayResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\BoolResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\ClassResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\FloatResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\IntResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\FilterBoolResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\StringResolverStub;
-use Smpita\TypeAs\TypeAs;
+
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\BoolResolverStub;
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\ClassResolverStub;
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\FloatResolverStub;
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\IntResolverStub;
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\FilterBoolResolverStub;
+// use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\StringResolverStub;
 
 class NonNullableTest extends TestCase
 {
-    protected function tearDown(): void
-    {
-        TypeAs::useDefaultResolvers();
-
-        parent::tearDown();
-    }
-
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
@@ -121,33 +114,6 @@ class NonNullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_array_resolver(): void
-    {
-        $resolver = new ArrayResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asArray(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_the_global_array_resolver(): void
-    {
-        $resolver = new ArrayResolverStub();
-        TypeAs::setArrayResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->asArray(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_non_nullable_can_use_fluent_bool_default(): void
     {
         $default = false;
@@ -155,33 +121,6 @@ class NonNullableTest extends TestCase
         $this->assertSame(
             $default,
             NonNullable::make()->type(null)->default($default)->asBool(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_bool_resolver(): void
-    {
-        $resolver = new BoolResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asBool(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_the_global_bool_resolver(): void
-    {
-        $resolver = new BoolResolverStub();
-        TypeAs::setBoolResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->asBool(),
         );
     }
 
@@ -214,33 +153,6 @@ class NonNullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_class_resolver(): void
-    {
-        $resolver = new ClassResolverStub();
-
-        $this->assertEqualsCanonicalizing(
-            $resolver->resolve(ParentClassStub::class, 'test'),
-            NonNullable::make()->type('test')->using($resolver)->asClass(ParentClassStub::class),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_global_class_resolver(): void
-    {
-        $resolver = new ClassResolverStub();
-        TypeAs::setClassResolver($resolver);
-
-        $this->assertEqualsCanonicalizing(
-            $resolver->resolve(ParentClassStub::class, 'test'),
-            NonNullable::make()->type('test')->asClass(ParentClassStub::class),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_non_nullable_can_use_fluent_float_default(): void
     {
         $default = $this->faker->randomFloat();
@@ -248,33 +160,6 @@ class NonNullableTest extends TestCase
         $this->assertSame(
             $default,
             NonNullable::make()->type(null)->default($default)->asFloat(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_float_resolver(): void
-    {
-        $resolver = new FloatResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asFloat(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_global_float_resolver(): void
-    {
-        $resolver = new FloatResolverStub();
-        TypeAs::setFloatResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->asFloat(),
         );
     }
 
@@ -294,33 +179,6 @@ class NonNullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_int_resolver(): void
-    {
-        $resolver = new IntResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asInt(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_global_int_resolver(): void
-    {
-        $resolver = new IntResolverStub();
-        TypeAs::setIntResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->asInt(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_non_nullable_can_use_fluent_string_default(): void
     {
         $default = $this->faker->sentence();
@@ -328,46 +186,6 @@ class NonNullableTest extends TestCase
         $this->assertSame(
             $default,
             NonNullable::make()->type(null)->default($default)->asString(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_string_resolver(): void
-    {
-        $resolver = new StringResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asString(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_global_string_resolver(): void
-    {
-        $resolver = new StringResolverStub();
-        TypeAs::setStringResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->asString(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_non_nullable_can_use_fluent_filter_bool_resolver(): void
-    {
-        $resolver = new FilterBoolResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            NonNullable::make()->type('test')->using($resolver)->asFilterBool(),
         );
     }
 

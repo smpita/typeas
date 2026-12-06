@@ -8,40 +8,9 @@
 - Nullable methods never throw; they return `null` instead.
 - Providing a `default` suppresses throwing: the default is returned when the value cannot be resolved.
 - Resolvers signal failure by returning `null`. Non-nullable methods convert that into a throw; nullable methods and defaults pass it through.
-- A resolver registered with `setXResolver()` serves both `x()` and `nullableX()` calls.
 - Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during resolution.
 - Objects may hook resolution by implementing `__toArray`/`toArray`, `__toFloat`/`toFloat`, `__toInteger`/`__toInt`/`toInteger`/`toInt`, `__toString`/`toString`, or `__toBool`/`toBool`. Method calls are gated by `is_callable()`.
 - Use `onError(message, exception)` to customize the thrown message or swap in an exception that extends `TypeAsResolutionException`.
-
-#### Resolver Versions
-
-```php
-use Smpita\TypeAs\Config\ResolverVersion;
-
-// Returns ResolverVersion::V5
-ResolverVersion::default();
-
-// Switch resolver set
-ResolverVersion::V4->setResolvers();
-ResolverVersion::V5->setResolvers();
-
-// Individual resolver switching
-ResolverVersion::V4->setBoolResolver();
-ResolverVersion::V5->setFilterBoolResolver();
-```
-
-#### ResolverVersion Enum helpers
-```
-config(): \Smpita\TypeAs\Data\ResolverConfig
-setResolvers(): void
-setArrayResolver(): void
-setBoolResolver(): void
-setClassResolver(): void
-setFilterBoolResolver(): void
-setFloatResolver(): void
-setIntResolver(): void
-setStringResolver(): void
-```
 
 #### Array
 
@@ -100,56 +69,6 @@ Smpita\TypeAs::nullableString(mixed $value, ?string $default = null, ?StringReso
 
 ```php
 Smpita\TypeAs::onError(?string $message = null, ?string $exception = null): TypeFactory
-```
-
-### Resolver registration
-
-#### Global
-
-```php
-Smpita\TypeAs::useDefaultResolvers(): void
-```
-
-#### Array
-
-```php
-Smpita\TypeAs::setArrayResolver(?\Smpita\TypeAs\Contracts\ArrayResolver $resolver): void
-```
-
-#### Bool
-
-```php
-Smpita\TypeAs::setBoolResolver(?\Smpita\TypeAs\Contracts\BoolResolver $resolver): void
-```
-
-#### Class
-
-```php
-Smpita\TypeAs::setClassResolver(?\Smpita\TypeAs\Contracts\ClassResolver $resolver): void
-```
-
-#### FilterBool
-
-```php
-Smpita\TypeAs::setFilterBoolResolver(?\Smpita\TypeAs\Contracts\FilterBoolResolver $resolver): void
-```
-
-#### Float
-
-```php
-Smpita\TypeAs::setFloatResolver(?\Smpita\TypeAs\Contracts\FloatResolver $resolver): void
-```
-
-#### Int
-
-```php
-Smpita\TypeAs::setIntResolver(?\Smpita\TypeAs\Contracts\IntResolver $resolver): void
-```
-
-#### String
-
-```php
-Smpita\TypeAs::setStringResolver(?\Smpita\TypeAs\Contracts\StringResolver $resolver): void
 ```
 
 ### Fluent
@@ -266,7 +185,47 @@ See [Resolving](#Resolving) for current signatures.
 
 See the [Upgrade Guide](upgrading.md#Upgrading) for tips on how to handle deprecations.
 
-#### All / Multiple types
+### All / Multiple types
+
+#### Global Resolver registration
+
+```php
+// DEPRECATED in v5.0.0, REMOVED in v5.0.0
+
+// Statics
+Smpita\TypeAs::useDefaultResolvers(): void
+
+Smpita\TypeAs::setArrayResolver(?\Smpita\TypeAs\Contracts\ArrayResolver $resolver): void
+Smpita\TypeAs::setBoolResolver(?\Smpita\TypeAs\Contracts\BoolResolver $resolver): void
+Smpita\TypeAs::setClassResolver(?\Smpita\TypeAs\Contracts\ClassResolver $resolver): void
+Smpita\TypeAs::setFloatResolver(?\Smpita\TypeAs\Contracts\FloatResolver $resolver): void
+Smpita\TypeAs::setIntResolver(?\Smpita\TypeAs\Contracts\IntResolver $resolver): void
+Smpita\TypeAs::setStringResolver(?\Smpita\TypeAs\Contracts\StringResolver $resolver): void
+
+Smpita\TypeAs::setNullableArrayResolver(?\Smpita\TypeAs\Contracts\NullableArrayResolver $resolver): void
+Smpita\TypeAs::setNullableBoolResolver(?\Smpita\TypeAs\Contracts\NullableBoolResolver $resolver): void
+Smpita\TypeAs::setNullableClassResolver(?\Smpita\TypeAs\Contracts\NullableClassResolver $resolver): void
+Smpita\TypeAs::setNullableFloatResolver(?\Smpita\TypeAs\Contracts\NullableFloatResolver $resolver): void
+Smpita\TypeAs::setNullableIntResolver(?\Smpita\TypeAs\Contracts\NullableIntResolver $resolver): void
+Smpita\TypeAs::setNullableStringResolver(?\Smpita\TypeAs\Contracts\NullableStringResolver $resolver): void
+
+// Fluent
+type()->config()->resetResolvers(): void
+
+type($mixed)->config()->setArrayResolver(?\Smpita\TypeAs\Contracts\ArrayResolver $resolver): void
+type($mixed)->config()->setBoolResolver(?\Smpita\TypeAs\Contracts\BoolResolver $resolver): void
+type($mixed)->config()->setClassResolver(?\Smpita\TypeAs\Contracts\ClassResolver $resolver): void
+type($mixed)->config()->setFloatResolver(?\Smpita\TypeAs\Contracts\FloatResolver $resolver): void
+type($mixed)->config()->setIntResolver(?\Smpita\TypeAs\Contracts\IntResolver $resolver): void
+type($mixed)->config()->setStringResolver(?\Smpita\TypeAs\Contracts\StringResolver $resolver): void
+
+type($mixed)->config()->setNullableArrayResolver(?\Smpita\TypeAs\Contracts\NullableArrayResolver $resolver): void
+type($mixed)->config()->setNullableBoolResolver(?\Smpita\TypeAs\Contracts\NullableBoolResolver $resolver): void
+type($mixed)->config()->setNullableClassResolver(?\Smpita\TypeAs\Contracts\NullableClassResolver $resolver): void
+type($mixed)->config()->setNullableFloatResolver(?\Smpita\TypeAs\Contracts\NullableFloatResolver $resolver): void
+type($mixed)->config()->setNullableIntResolver(?\Smpita\TypeAs\Contracts\NullableIntResolver $resolver): void
+type($mixed)->config()->setNullableStringResolver(?\Smpita\TypeAs\Contracts\NullableStringResolver $resolver): void
+```
 
 ```php
 // DEPRECATED in v5.0.0, UPDATED in v5.0.0
@@ -285,7 +244,7 @@ Smpita\TypeAs::nullableInt(mixed $value, ?int $default = null, ?IntResolver $res
 Smpita\TypeAs::nullableString(mixed $value, ?string $default = null, ?StringResolver $resolver = null): ?string
 ```
 
-#### Array
+### Array
 
 ```php
 // DEPRECATED in v4.0.0, UPDATED in v4.0.0
@@ -296,7 +255,7 @@ Smpita\TypeAs::array(mixed $value, ?array $default = null, bool|array $wrap = tr
 Smpita\TypeAs::nullableArray(mixed $value, ?array $default = null, bool|array $wrap = true, ?NullableArrayResolver $resolver = null): ?array
 ```
 
-#### Carbon
+### Carbon
 
 ```php
 // DEPRECATED in v2.5.0, REMOVED in v3.0.0
@@ -311,7 +270,7 @@ Smpita\TypeAs::setCarbonResolver(?\Smpita\TypeAs\Contracts\CarbonResolver $resol
 Smpita\TypeAs::setNullableCarbonResolver(?\Smpita\TypeAs\Contracts\NullableCarbonResolver $resolver): void
 ```
 
-#### Class
+### Class
 
 ```php
 // DEPRECATED in v1.0.1, UPDATED in v2.0.0
