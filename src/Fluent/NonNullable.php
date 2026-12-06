@@ -38,7 +38,7 @@ class NonNullable
     /**
      * @throws TypeAsResolutionException
      */
-    public function asFilterBool(): ?bool
+    public function asFilterBool(): bool
     {
         return TypeAs::filterBool(
             value: $this->config()->fromValue,
