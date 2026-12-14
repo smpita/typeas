@@ -15,6 +15,6 @@ class NullableClassResolverStub implements ClassResolver
      */
     public function resolve(string $class, mixed $value, ?object $default = null): ?object
     {
-        return null;
+        return $this;
     }
 }

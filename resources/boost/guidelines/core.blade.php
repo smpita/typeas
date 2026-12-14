@@ -65,7 +65,7 @@ type(null)->onError('%s [%s]')->asString(); // throws "NULL [AsString]"
 |---|---|---|
 | `type(mixed $value)` | — | Set input value. Also global helper `type($value)`. |
 | `default(mixed $default)` | `null` | Stored in TypeConfig::$defaultTo. Fallback on failure/null. |
-| `using(Resolver|null)` | — | Concrete resolver → replaces that type's resolver; null → resets that type (lazy-loads on next use). |
+| `using(Resolver|null)` | — | Sets the resolver per the resolver's implemented contract. Null returns to default state. |
 | `wrap(?bool)` / `noWrap()` | `true` | Toggle array auto-wrapping. Alias: `noWrap()`. |
 | `onError(?string $msg, ?string $exc)` | null/null | Message template + exception FQCN. Null reverts defaults. |
 | `copy()` | — | Clones builder and config — resolver references shared (deep clone needed for isolation). |
@@ -96,27 +96,6 @@ Builder `->default($value)` stores a fallback on config; applied when resolution
 - `asInt(): ?int`
 - `asString(): ?string`
 - `asClass(string $class): TClass|null` — always returns matched object or null
-
-## Resolver Architecture
-
-Default resolver definitions: `src/Config/Definitions/V5.php`. Resolvers loaded from V5 config (e.g. `AsInt::class`, `AsString::class`). `ResolverConfig` is a value object exposing the class-string identifiers for each resolver type — it does not execute any logic.
-
-| Scope | Mechanism |
-|---|---|
-| Per-type version override | `ResolverVersion::V4->setIntResolver()` etc. — loads each type from that version's config. |
-| Switch all resolvers | `ResolverVersion::V4->setResolvers()` or `ResolverVersion::V5->setResolvers()` |
-| Per-type override (global) | `TypeAs::set{Type}Resolver(new CustomResolver())` — `{Type}` is Int/Float/String/Class/Array/Bool/FilterBool. Replaces resolver for all future calls of that type. |
-| Reset to active defaults | `->using(null)` — clears resolver registry; lazy-loads from active version on first use per type. |
-| Global reset | `TypeAs::useDefaultResolvers()` — static method, nulls factory-level resolver repository. |
-
-```php
-// Switch versions (separate call required)
-ResolverVersion::V4->setResolvers();
-ResolverVersion::V5->setResolvers();
-
-// Per-type override on global instance
-TypeAs::setIntResolver(new CustomIntResolver());
-```
 
 ## Examples
 

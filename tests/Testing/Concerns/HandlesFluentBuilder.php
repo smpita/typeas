@@ -23,6 +23,10 @@ trait HandlesFluentBuilder
             $builder->default($options['default']);
         }
 
+        if (isset($options['resolver'])) {
+            $builder->using($options['resolver']);
+        }
+
         return $builder;
     }
 }

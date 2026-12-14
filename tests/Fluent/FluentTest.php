@@ -13,13 +13,6 @@ use Smpita\TypeAs\TypeAs;
 
 class FluentTest extends TestCase
 {
-    protected function tearDown(): void
-    {
-        TypeAs::useDefaultResolvers();
-
-        parent::tearDown();
-    }
-
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]

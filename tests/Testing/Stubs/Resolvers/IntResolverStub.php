@@ -3,11 +3,12 @@
 namespace Smpita\TypeAs\Tests\Testing\Stubs\Resolvers;
 
 use Smpita\TypeAs\Contracts\IntResolver;
+use Smpita\TypeAs\TypeAs;
 
 class IntResolverStub implements IntResolver
 {
     public function resolve(mixed $value, ?int $default = null): int
     {
-        return 0;
+        return TypeAs::int($value) + 1;
     }
 }

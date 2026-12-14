@@ -5,68 +5,32 @@ Reference: [Deprecations](signatures.md#deprecations)
 
 ## v5.0.0
 
-### All nullable resolver interfaces removed
+### Global Resolver Registration
 
-Registered resolvers now apply to both the non-nullable and nullable methods. There are no separate nullable resolvers.
+Global resolver registration methods have been removed due to unavoidable state leaks when dependencies also set global resolvers.
+You must now [inject custom resolvers](../README.md#using-custom-resolvers) at any call sites that need them.
 
-```php
-// Replace
-class CustomResolver implements NullableBoolResolver {}
-
-// With
-class CustomResolver implements BoolResolver {}
-```
-
-Update method calls:
-- `setNullableArrayResolver()` -> `setArrayResolver()`
-- `setNullableBoolResolver()` -> `setBoolResolver()`
-- `setNullableClassResolver()` -> `setClassResolver()`
-- `setNullableFloatResolver()` -> `setFloatResolver()`
-- `setNullableIntResolver()` -> `setIntResolver()`
-- `setNullableStringResolver()` -> `setStringResolver()`
+Search for:
+- `useDefaultResolvers()`
+- `setArrayResolver()`
+- `setBoolResolver()`
+- `setClassResolver()`
+- `setFloatResolver()`
+- `setIntResolver()`
+- `setStringResolver()`
+- `setNullableArrayResolver()`
+- `setNullableBoolResolver()`
+- `setNullableClassResolver()`
+- `setNullableFloatResolver()`
+- `setNullableIntResolver()`
+- `setNullableStringResolver()`
 
 ### Resolvers
 
-Nullable registration eliminated. One resolver per type serves both nullable and non-nullable methods. No `setNullableXResolver()` needed; those interfaces were removed entirely.
-
-See [Resolver Versions](signatures.md#resolver-versions) for resolver version switching reference.
-
 The resolvers received the following updates:
-- Scalar methods cast Enum values (e.g. `asFilterBool(Enum::Off) // false assuming backed value is 'off'`)
-- More consistent hunting for `__to{Type}` and `to{Type}`
+- All resolvers now hunt for `__to{Type}` and `to{Type}`.
 - Method calls use `method_exists()` and `is_callable()` as gate.
-
-Resolver versions manage which set of resolvers TypeAs uses. TypeAs defaults to V5; switching to V4 restores V4 resolving behavior via `src/Resolvers/V4`.
-
-Switch the active version:
-
-```php
-use Smpita\TypeAs\Config\ResolverVersion;
-
-// Set V4 resolvers globally
-ResolverVersion::V4->setResolvers();
-
-// Revert to V5 (default) resolvers
-ResolverVersion::V5->setResolvers();
-```
-
-Each version has its own definition class (`V4` or `V5`) that controls which resolver classes are used. Each resolver can also be set individually:
-
-```php
-use Smpita\TypeAs\Config\ResolverVersion;
-
-// Set just the bool resolver to a V4 variant
-ResolverVersion::V4->setBoolResolver();
-```
-
-To restore all resolvers to their default state (unregistered/null), call:
-
-```php
-TypeAs::useDefaultResolvers();
-```
-
-Note: `useDefaultResolvers()` sets each resolver registry to `null` allowing resolvers to lazy register from defaults.
-Use `ResolverVersion::V4->setResolvers()` if you want to stay on the legacy resolvers.
+- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `int` and `string` resolution.
 
 ### Resolver method signature changes
 All resolver `resolve()` return types are now nullable.
@@ -83,7 +47,7 @@ public function resolve(mixed $value, ?string $default = null): string;
 // With
 public function resolve(mixed $value, ?array $default = null, ?bool $wrap = true): ?array;
 public function resolve(mixed $value, ?bool $default = null): ?bool;
-public function resolve(string $class, mixed $value, ?object $default = null); // @return TClass|null
+public function resolve(string $class, mixed $value, ?object $default = null): ?object; // @return TClass|null
 public function resolve(mixed $value, ?float $default = null): ?float;
 public function resolve(mixed $value, ?int $default = null): ?int;
 public function resolve(mixed $value, ?string $default = null): ?string;
@@ -95,11 +59,6 @@ Note: `ClassResolver::resolve()` has no native return type; the change is in its
 - The deprecated `Abstracts/Resolver.php` base class is removed.
 - Throwing Exceptions has been removed as a resolvers concern.
 - Custom resolvers may return `null` to interact with exception handler, but must implement a `Smpita\TypeAs\Contracts` interface.
-
-### New conversion behavior
-- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `int` and `string` resolution.
-- Objects implementing `__toBool()` or `toBool()` resolve through those methods during `bool` resolution.
-- Object magic-method detection uses `is_callable()` to gate method calls, ensuring only public methods are invoked.
 
 ### Custom error handling
 Use the new `onError()` to customize the thrown message or exception. See [Custom Exceptions](../README.md#custom-exceptions). Exceptions must extend `TypeAsResolutionException`.

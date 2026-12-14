@@ -15,16 +15,11 @@ trait ForwardsArray
      */
     public static function array(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): array
     {
-        return static::getInstance()->array(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
+        return static::instance()->array(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
     }
 
     public static function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
-        return static::getInstance()->nullableArray(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
-    }
-
-    public static function setArrayResolver(?ArrayResolver $resolver): void
-    {
-        static::getInstance()->resolvers()->setArrayResolver($resolver);
+        return static::instance()->nullableArray(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
     }
 }

@@ -317,44 +317,9 @@ class CustomStringResolver implements StringResolver
 }
 ```
 
-### Registering Custom Resolvers
+### Using Custom Resolvers
 
-#### Globally
-
-To globally register a resolver, use the associated setter method. In Laravel, it's recommended to do this in the boot method of a `ServiceProvider`.
-
-```php
-use Smpita\TypeAs\TypeAs;
-
-TypeAs::setArrayResolver(new CustomArrayResolver());
-TypeAs::setBoolResolver(new CustomBoolResolver());
-TypeAs::setClassResolver(new CustomClassResolver());
-TypeAs::setFilterBoolResolver(new CustomFilterBoolResolver());
-TypeAs::setFloatResolver(new CustomFloatResolver());
-TypeAs::setIntResolver(new CustomIntResolver());
-TypeAs::setStringResolver(new CustomStringResolver());
-```
-
-### Unregistering Custom Resolvers
-
-To return to default, set the resolver to `null`.
-
-```php
-use Smpita\TypeAs\TypeAs;
-
-TypeAs::setArrayResolver(null);
-TypeAs::setBoolResolver(null);
-TypeAs::setClassResolver(null);
-TypeAs::setFilterBoolResolver(null);
-TypeAs::setFloatResolver(null);
-TypeAs::setIntResolver(null);
-TypeAs::setStringResolver(null);
-
-// Return all resolvers to default
-TypeAs::useDefaultResolvers();
-```
-
-#### Single use
+#### Resolver Injection
 
 Inject a resolver to use it on a per call basis.
 
@@ -386,29 +351,6 @@ $nullableArray = TypeAs::nullableArray($mixed, null, new CustomArrayResolver());
 $nullableString = TypeAs::nullableString($mixed, null, new CustomStringResolver());
 ```
 
-If you registered a custom resolver then want to use a default resolver on a per call basis, pass the default resolver class.
-
-```php
-use Smpita\TypeAs\TypeAs;
-
-$array = TypeAs::array($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsArray());
-$bool = TypeAs::bool($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsBool());
-$class = TypeAs::class(Expected::class, $mixed, resolver: \Smpita\TypeAs\Resolvers\AsClass());
-$filterBool = TypeAs::filterBool($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsFilterBool());
-$float = TypeAs::float($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsFloat());
-$int = TypeAs::int($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsInt());
-$string = TypeAs::string($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsString());
-
-// Nullable methods use same resolver classes
-$nullableArray = TypeAs::nullableArray($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsArray());
-$nullableBool = TypeAs::nullableBool($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsBool());
-$nullableClass = TypeAs::nullableClass(Expected::class, $mixed, resolver: new \Smpita\TypeAs\Resolvers\AsClass());
-$nullableFilterBool = TypeAs::nullableFilterBool($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsFilterBool());
-$nullableFloat = TypeAs::nullableFloat($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsFloat());
-$nullableInt = TypeAs::nullableInt($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsInt());
-$nullableString = TypeAs::nullableString($mixed, resolver: new \Smpita\TypeAs\Resolvers\AsString());
-```
-
 ---
 
 ## Enum / Object Resolution
@@ -428,26 +370,6 @@ Objects may hook resolution by implementing magic `__to{Type}()` or regular `to{
 | AsFloat | `__toFloat`, `toFloat` |
 | AsInt | `__toInteger`, `__toInt`, `toInteger`, `toInt` |
 | AsString | `__toString`, `toString` |
-
-### Switching Resolver Versions
-
-See [Resolver Versions](docs/signatures.md#resolver-versions) for all methods:
-
-```php
-use Smpita\TypeAs\Config\ResolverVersion;
-
-// Get Default Resolver Version
-ResolverVersion::default(); // ResolverVersion::V5
-
-// Register V4 resolvers
-ResolverVersion::V4->setResolvers();
-
-// Register V5 resolvers
-ResolverVersion::V5->setResolvers();
-
-// Reset Resolver Registry
-\Smpita\TypeAs\TypeAs::useDefaultResolvers();
-```
 
 ---
 

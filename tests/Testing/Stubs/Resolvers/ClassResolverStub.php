@@ -3,7 +3,6 @@
 namespace Smpita\TypeAs\Tests\Testing\Stubs\Resolvers;
 
 use Smpita\TypeAs\Contracts\ClassResolver;
-use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
 
 class ClassResolverStub implements ClassResolver
 {
@@ -18,10 +17,6 @@ class ClassResolverStub implements ClassResolver
      */
     public function resolve(string $class, mixed $value, ?object $default = null): object
     {
-        if (class_exists($class)) {
-            return new $class();
-        }
-
-        throw new TypeAsResolutionException();
+        return $this;
     }
 }
