@@ -7,7 +7,7 @@ use Smpita\TypeAs\TypeAs;
 
 class NullableFloatResolverStub implements FloatResolver
 {
-    public function resolve(mixed $value, ?float $default = null): ?float
+    public function resolve(mixed $value): ?float
     {
         return TypeAs::float($value) + 1;
     }

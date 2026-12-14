@@ -25,7 +25,9 @@ trait ResolvesClasses
     {
         $resolver ??= $this->resolvers()->classResolver();
 
-        return $resolver->resolve(class: $class, value: $value) ?? $default ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(class: $class, value: $value)
+            ?? $default
+            ?? static::throwResolutionException($value, $resolver);
     }
 
     /**
@@ -39,6 +41,7 @@ trait ResolvesClasses
     {
         $resolver ??= $this->resolvers()->classResolver();
 
-        return $resolver->resolve(class: $class, value: $value) ?? $default;
+        return $resolver->resolve(class: $class, value: $value)
+            ?? $default;
     }
 }

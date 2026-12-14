@@ -19,13 +19,16 @@ trait ResolvesInts
     {
         $resolver ??= $this->resolvers()->intResolver();
 
-        return $resolver->resolve(value: $value) ?? $default ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value)
+            ?? $default
+            ?? static::throwResolutionException($value, $resolver);
     }
 
     public function nullableInt(mixed $value, ?int $default = null, ?IntResolver $resolver = null): ?int
     {
         $resolver ??= $this->resolvers()->intResolver();
 
-        return $resolver->resolve(value: $value) ?? $default;
+        return $resolver->resolve(value: $value)
+            ?? $default;
     }
 }
