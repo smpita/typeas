@@ -15,16 +15,11 @@ trait ForwardsInt
      */
     public static function int(mixed $value, ?int $default = null, ?IntResolver $resolver = null): int
     {
-        return static::getInstance()->int(value: $value, default: $default, resolver: $resolver);
+        return static::instance()->int(value: $value, default: $default, resolver: $resolver);
     }
 
     public static function nullableInt(mixed $value, ?int $default = null, ?IntResolver $resolver = null): ?int
     {
-        return static::getInstance()->nullableInt(value: $value, default: $default, resolver: $resolver);
-    }
-
-    public static function setIntResolver(?IntResolver $resolver): void
-    {
-        static::getInstance()->resolvers()->setIntResolver($resolver);
+        return static::instance()->nullableInt(value: $value, default: $default, resolver: $resolver);
     }
 }

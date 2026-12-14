@@ -8,22 +8,9 @@ use Smpita\TypeAs\Fluent\Nullable;
 use Smpita\TypeAs\Fluent\TypeConfig;
 use Smpita\TypeAs\Tests\Testing\Stubs\Objects\ParentClassStub;
 use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableArrayResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableBoolResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableClassResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableFloatResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableIntResolverStub;
-use Smpita\TypeAs\Tests\Testing\Stubs\Resolvers\NullableStringResolverStub;
-use Smpita\TypeAs\TypeAs;
 
 class NullableTest extends TestCase
 {
-    protected function tearDown(): void
-    {
-        TypeAs::useDefaultResolvers();
-
-        parent::tearDown();
-    }
-
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
@@ -101,33 +88,6 @@ class NullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_nullable_can_use_fluent_array_resolver(): void
-    {
-        $resolver = new NullableArrayResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->using($resolver)->asArray(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_the_global_array_resolver(): void
-    {
-        $resolver = new NullableArrayResolverStub();
-        TypeAs::setArrayResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->asArray(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_nullable_can_array_wrap(): void
     {
         $string = $this->faker->sentence();
@@ -149,33 +109,6 @@ class NullableTest extends TestCase
         $this->assertSame(
             $default,
             Nullable::make()->type(null)->default($default)->asBool(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_fluent_bool_resolver(): void
-    {
-        $resolver = new NullableBoolResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->using($resolver)->asBool(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_the_global_bool_resolver(): void
-    {
-        $resolver = new NullableBoolResolverStub();
-        TypeAs::setBoolResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->asBool(),
         );
     }
 
@@ -208,33 +141,6 @@ class NullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_nullable_can_use_fluent_class_resolver(): void
-    {
-        $resolver = new NullableClassResolverStub();
-
-        $this->assertEqualsCanonicalizing(
-            $resolver->resolve(ParentClassStub::class, 'test'),
-            Nullable::make()->type('test')->using($resolver)->asClass(ParentClassStub::class),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_global_class_resolver(): void
-    {
-        $resolver = new NullableClassResolverStub();
-        TypeAs::setClassResolver($resolver);
-
-        $this->assertEqualsCanonicalizing(
-            $resolver->resolve(ParentClassStub::class, 'test'),
-            Nullable::make()->type('test')->asClass(ParentClassStub::class),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_nullable_can_use_fluent_float_default(): void
     {
         $default = $this->faker->randomFloat();
@@ -242,33 +148,6 @@ class NullableTest extends TestCase
         $this->assertSame(
             $default,
             Nullable::make()->type(null)->default($default)->asFloat(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_fluent_float_resolver(): void
-    {
-        $resolver = new NullableFloatResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->using($resolver)->asFloat(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_global_float_resolver(): void
-    {
-        $resolver = new NullableFloatResolverStub();
-        TypeAs::setFloatResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->asFloat(),
         );
     }
 
@@ -288,33 +167,6 @@ class NullableTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
-    public function test_nullable_can_use_fluent_int_resolver(): void
-    {
-        $resolver = new NullableIntResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->using($resolver)->asInt(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_global_int_resolver(): void
-    {
-        $resolver = new NullableIntResolverStub();
-        TypeAs::setIntResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->asInt(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
     public function test_nullable_can_use_fluent_string_default(): void
     {
         $default = $this->faker->sentence();
@@ -322,33 +174,6 @@ class NullableTest extends TestCase
         $this->assertSame(
             $default,
             Nullable::make()->type(null)->default($default)->asString(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_fluent_string_resolver(): void
-    {
-        $resolver = new NullableStringResolverStub();
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->using($resolver)->asString(),
-        );
-    }
-
-    #[Test]
-    #[Group('smpita')]
-    #[Group('typeas')]
-    public function test_nullable_can_use_global_string_resolver(): void
-    {
-        $resolver = new NullableStringResolverStub();
-        TypeAs::setStringResolver($resolver);
-
-        $this->assertSame(
-            $resolver->resolve('test'),
-            Nullable::make()->type('test')->asString(),
         );
     }
 }

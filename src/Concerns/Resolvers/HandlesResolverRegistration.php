@@ -12,9 +12,4 @@ trait HandlesResolverRegistration
     {
         return $this->resolvers ??= new ResolverRepository();
     }
-
-    public function useDefaultResolvers(): void
-    {
-        $this->resolvers = new ResolverRepository();
-    }
 }

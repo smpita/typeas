@@ -40,9 +40,15 @@
     },
     "scripts": {
         "analyse": "vendor/bin/phpstan analyse",
-        "test": "vendor/bin/phpunit --no-coverage",
+        "analyze": "@analyse",
+        "ci": [
+            "@format",
+            "@analyse",
+            "@test"
+        ],
         "coverage": "vendor/bin/phpunit",
-        "format": "vendor/bin/pint"
+        "format": "vendor/bin/pint",
+        "test": "vendor/bin/phpunit --no-coverage"
     },
     "config": {
         "sort-packages": true

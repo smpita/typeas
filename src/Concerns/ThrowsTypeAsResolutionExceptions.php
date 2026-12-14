@@ -35,7 +35,7 @@ trait ThrowsTypeAsResolutionExceptions
     }
 
     /**
-     * @return class-string<TypeAsResolutionException>
+     * @return class-string<TypeAsResolutionException>|null
      */
     public function getThrowException(): ?string
     {

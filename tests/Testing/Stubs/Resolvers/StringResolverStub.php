@@ -6,8 +6,10 @@ use Smpita\TypeAs\Contracts\StringResolver;
 
 class StringResolverStub implements StringResolver
 {
+    private string $id;
+
     public function resolve(mixed $value, ?string $default = null): string
     {
-        return '';
+        return $this->id ??= uniqid();
     }
 }

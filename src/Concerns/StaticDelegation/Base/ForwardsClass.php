@@ -21,7 +21,7 @@ trait ForwardsClass
      */
     public static function class(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): object
     {
-        return static::getInstance()->class(class: $class, value: $value, default: $default, resolver: $resolver);
+        return static::instance()->class(class: $class, value: $value, default: $default, resolver: $resolver);
     }
 
     /**
@@ -33,11 +33,6 @@ trait ForwardsClass
      */
     public static function nullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
     {
-        return static::getInstance()->nullableClass(class: $class, value: $value, default: $default, resolver: $resolver);
-    }
-
-    public static function setClassResolver(?ClassResolver $resolver): void
-    {
-        static::getInstance()->resolvers()->setClassResolver($resolver);
+        return static::instance()->nullableClass(class: $class, value: $value, default: $default, resolver: $resolver);
     }
 }

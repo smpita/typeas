@@ -53,7 +53,7 @@ trait HandlesFluentCalls
         |null $resolver
     ): self {
         match(true) {
-            is_null($resolver) => $this->config()->useDefaultResolvers(),
+            is_null($resolver) => $this->config()->resolvers = null,
             $resolver instanceof ArrayResolver
                 => $this->config()->resolvers()->setArrayResolver($resolver),
             $resolver instanceof BoolResolver

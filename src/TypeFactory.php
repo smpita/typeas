@@ -19,4 +19,11 @@ class TypeFactory
     use ResolvesFloats;
     use ResolvesInts;
     use ResolvesStrings;
+
+    public function __clone(): void
+    {
+        if (isset($this->resolvers)) {
+            $this->resolvers = clone $this->resolvers;
+        }
+    }
 }
