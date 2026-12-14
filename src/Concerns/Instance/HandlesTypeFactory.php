@@ -24,7 +24,7 @@ trait HandlesTypeFactory
      */
     public static function onError(?string $message = null, ?string $exception = null): TypeFactory
     {
-        return (clone static::getInstance())
+        return (clone static::instance())
             ->setThrowMessage($message)
             ->setThrowException($exception);
     }
