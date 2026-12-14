@@ -19,13 +19,13 @@ trait ResolvesStrings
     {
         $resolver ??= $this->resolvers()->stringResolver();
 
-        return $resolver->resolve(value: $value, default: $default) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value) ?? $default ?? static::throwResolutionException($value, $resolver);
     }
 
     public function nullableString(mixed $value, ?string $default = null, ?StringResolver $resolver = null): ?string
     {
         $resolver ??= $this->resolvers()->stringResolver();
 
-        return $resolver->resolve(value: $value, default: $default);
+        return $resolver->resolve(value: $value) ?? $default;
     }
 }

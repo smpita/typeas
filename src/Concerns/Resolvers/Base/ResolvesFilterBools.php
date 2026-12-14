@@ -19,13 +19,13 @@ trait ResolvesFilterBools
     {
         $resolver ??= $this->resolvers()->filterBoolResolver();
 
-        return $resolver->resolve(value: $value, default: $default) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value) ?? $default ?? static::throwResolutionException($value, $resolver);
     }
 
     public function nullableFilterBool(mixed $value, ?bool $default = null, ?FilterBoolResolver $resolver = null): ?bool
     {
         $resolver ??= $this->resolvers()->filterBoolResolver();
 
-        return $resolver->resolve(value: $value, default: $default);
+        return $resolver->resolve(value: $value) ?? $default;
     }
 }

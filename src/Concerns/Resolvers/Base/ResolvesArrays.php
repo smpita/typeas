@@ -19,13 +19,23 @@ trait ResolvesArrays
     {
         $resolver ??= $this->resolvers()->arrayResolver();
 
-        return $resolver->resolve(value: $value, default: $default, wrap: $wrap) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value)
+            ?? ($value === null && $default !== null
+                ? $default
+                : ($wrap === true
+                    ? [$value]
+                    : $default ?? $this->throwResolutionException($value, $resolver)));
     }
 
     public function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
         $resolver ??= $this->resolvers()->arrayResolver();
 
-        return $resolver->resolve(value: $value, default: $default, wrap: $wrap);
+        return $resolver->resolve(value: $value)
+            ?? ($value === null && $default !== null
+                ? $default
+                : ($wrap === true
+                    ? [$value]
+                    : $default));
     }
 }

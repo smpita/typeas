@@ -19,13 +19,13 @@ trait ResolvesFloats
     {
         $resolver ??= $this->resolvers()->floatResolver();
 
-        return $resolver->resolve(value: $value, default: $default) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value) ?? $default ?? static::throwResolutionException($value, $resolver);
     }
 
     public function nullableFloat(mixed $value, ?float $default = null, ?FloatResolver $resolver = null): ?float
     {
         $resolver ??= $this->resolvers()->floatResolver();
 
-        return $resolver->resolve(value: $value, default: $default);
+        return $resolver->resolve(value: $value) ?? $default;
     }
 }
