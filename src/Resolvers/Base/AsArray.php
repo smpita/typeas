@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Resolvers\Base;
 
 use Smpita\TypeAs\Concerns\Resolvers\Object\ResolvesMethods;
@@ -9,32 +11,32 @@ class AsArray implements ArrayResolver
 {
     use ResolvesMethods;
 
-    public function resolve(mixed $value, ?array $default = null, ?bool $wrap = true): ?array
-    {
-        $array = match (gettype($value)) {
-            'array' => $value,
-            'NULL' => $default,
-            'object' => $this->fromObject($value),
-            default => null,
-        };
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toArray', 'toArray'];
 
-        if (is_array($array)) {
-            return $array;
+    /**
+     * @template TValue
+     *
+     * @param  TValue  $value
+     * @return (TValue is array
+     *     ? TValue
+     *     : array<array-key, mixed>|null
+     * )
+     */
+    public function resolve(mixed $value): ?array
+    {
+        if (\is_array($value)) {
+            return $value;
         }
 
-        if ($wrap === true) {
-            return [$value];
+        if (\is_object($value)) {
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            return \is_array($resolved)
+                ? $resolved
+                : null;
         }
 
-        return $default;
-    }
-
-    protected function fromObject(object $value): ?array
-    {
-        $resolved = $this->resolveMethods($value, ['__toArray', 'toArray']);
-
-        return is_array($resolved)
-            ? $resolved
-            : null;
+        return null;
     }
 }

@@ -10,14 +10,14 @@ class AsFilterBool implements FilterBoolResolver
 {
     use ResolvesMethods;
 
-    public function resolve(mixed $value, ?bool $default = null): ?bool
+    public function resolve(mixed $value): ?bool
     {
         return match (gettype($value)) {
             'boolean' => $value,
-            'NULL' => $default,
+            'NULL' => null,
             'object' => $this->fromObject($value),
             default => $this->filterBool($value),
-        } ?? $default;
+        };
     }
 
     protected function fromObject(object $value): ?bool

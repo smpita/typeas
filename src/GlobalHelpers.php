@@ -20,6 +20,29 @@ if (!function_exists('type')) {
 
 if (!function_exists('asArray')) {
     /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : (TDefault is array
+     *             ? TDefault
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : never))))
+     *
      * @throws TypeAsResolutionException
      */
     function asArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): array
@@ -29,6 +52,26 @@ if (!function_exists('asArray')) {
 }
 
 if (!function_exists('asNullableArray')) {
+    /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : TDefault))
+     */
     function asNullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
         return TypeAs::nullableArray($value, $default, $resolver, $wrap);
@@ -57,7 +100,7 @@ if (!function_exists('asClass')) {
      * @template TClass of object
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
+     * @param  TClass|null  $default
      * @return TClass
      *
      * @throws TypeAsResolutionException
@@ -71,10 +114,14 @@ if (!function_exists('asClass')) {
 if (!function_exists('asNullableClass')) {
     /**
      * @template TClass of object
+     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
-     * @return TClass|null
+     * @param  TDefault  $default
+     * @return (TDefault is null
+     *     ? TClass|null
+     *     : TClass|TDefault
+     * )
      */
     function asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
     {

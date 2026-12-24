@@ -7,7 +7,7 @@ use Smpita\TypeAs\TypeAs;
 
 class FilterBoolResolverStub implements FilterBoolResolver
 {
-    public function resolve(mixed $value, ?bool $default = null): ?bool
+    public function resolve(mixed $value): ?bool
     {
         return ! TypeAs::filterBool($value);
     }

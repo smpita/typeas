@@ -8,7 +8,7 @@ class StringResolverStub implements StringResolver
 {
     private string $id;
 
-    public function resolve(mixed $value, ?string $default = null): string
+    public function resolve(mixed $value): string
     {
         return $this->id ??= uniqid();
     }

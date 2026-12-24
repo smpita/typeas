@@ -5,15 +5,20 @@ namespace Smpita\TypeAs\Fluent;
 use Smpita\TypeAs\Concerns\Fluent\HandlesFluentCalls;
 use Smpita\TypeAs\TypeAs;
 
+/**
+ * @template TConfig = null
+ */
 class Nullable
 {
+    /** @use HandlesFluentCalls<TConfig> */
     use HandlesFluentCalls;
 
+    /**
+     * @return self<TConfig>
+     */
     public static function make(?TypeConfig $config = null): Nullable
     {
-        $config ??= new TypeConfig();
-
-        return (new Nullable())->import($config);
+        return (new Nullable())->import($config ?? new TypeConfig());
     }
 
     public function asArray(): ?array

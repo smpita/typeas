@@ -10,15 +10,14 @@ class AsString implements StringResolver
 {
     use ResolvesMethods;
 
-    public function resolve(mixed $value, ?string $default = null): ?string
+    public function resolve(mixed $value): ?string
     {
         return match (gettype($value)) {
             'string' => $value,
-            'NULL' => $default,
             'object' => $this->fromObject($value),
             'boolean', 'integer', 'double', 'resource' => strval($value),
             default => null,
-        } ?? $default;
+        };
     }
 
     protected function fromObject(object $value): ?string

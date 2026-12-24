@@ -11,6 +11,29 @@ trait ForwardsArray
     use HandlesTypeFactory;
 
     /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : (TDefault is array
+     *             ? TDefault
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : never))))
+     *
      * @throws TypeAsResolutionException
      */
     public static function array(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): array
@@ -18,6 +41,26 @@ trait ForwardsArray
         return static::instance()->array(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
     }
 
+    /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : TDefault))
+     */
     public static function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
         return static::instance()->nullableArray(value: $value, default: $default, resolver: $resolver, wrap: $wrap);
