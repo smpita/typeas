@@ -15,9 +15,9 @@ trait HandlesFluentBuilder
             $builder = $builder->nullable();
         }
 
-        $options['wrap'] ?? true
-            ? $builder->wrap()
-            : $builder->noWrap();
+        if (array_key_exists('wrap', $options)) {
+            $builder->wrap($options['wrap']);
+        }
 
         if (isset($options['default'])) {
             $builder->default($options['default']);
