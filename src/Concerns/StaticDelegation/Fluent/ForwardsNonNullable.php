@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Concerns\StaticDelegation\Fluent;
 
 use Smpita\TypeAs\Fluent\NonNullable;
