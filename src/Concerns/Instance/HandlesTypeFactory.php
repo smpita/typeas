@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Concerns\Instance;
 
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
