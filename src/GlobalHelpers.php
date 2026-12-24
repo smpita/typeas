@@ -98,14 +98,10 @@ if (!function_exists('asNullableBool')) {
 if (!function_exists('asClass')) {
     /**
      * @template TClass of object
-     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TDefault  $default
-     * @return (TDefault is null
-     *     ? TClass
-     *     : TClass|TDefault
-     * )
+     * @param  TClass|null  $default
+     * @return TClass
      *
      * @throws TypeAsResolutionException
      */
