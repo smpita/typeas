@@ -17,7 +17,7 @@ use Smpita\TypeAs\Fluent\Nullable;
 use Smpita\TypeAs\Fluent\TypeConfig;
 
 /**
- * @template TDefault = null
+ * @template TConfig = null
  */
 trait HandlesFluentCalls
 {
@@ -29,7 +29,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function copy(): self
     {
@@ -37,7 +37,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function type(mixed $value): self
     {
@@ -61,7 +61,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function using(
         ArrayResolver
@@ -95,7 +95,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function wrap(?bool $enabled = true): self
     {
@@ -105,7 +105,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function noWrap(): self
     {
@@ -118,7 +118,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @phpstan-this-out self<TDefault>
+     * @phpstan-this-out self<TConfig>
      */
     public function import(TypeConfig $config): self
     {
@@ -128,22 +128,22 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return NonNullable<TDefault>
+     * @return NonNullable<TConfig>
      */
     public function nonNullable(): NonNullable
     {
-        /** @var NonNullable<TDefault> $builder */
+        /** @var NonNullable<TConfig> $builder */
         $builder = NonNullable::make($this->config());
 
         return $builder;
     }
 
     /**
-     * @return Nullable<TDefault>
+     * @return Nullable<TConfig>
      */
     public function nullable(): Nullable
     {
-        /** @var Nullable<TDefault> $builder */
+        /** @var Nullable<TConfig> $builder */
         $builder = Nullable::make($this->config());
 
         return $builder;
@@ -151,7 +151,7 @@ trait HandlesFluentCalls
 
     /**
      * @param  class-string<TypeAsResolutionException>|null  $exception
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public function onError(?string $message = null, ?string $exception = null): self
     {

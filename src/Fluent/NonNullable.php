@@ -7,15 +7,15 @@ use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
 use Smpita\TypeAs\TypeAs;
 
 /**
- * @template TDefault = null
+ * @template TConfig = null
  */
 class NonNullable
 {
-    /** @use HandlesFluentCalls<TDefault> */
+    /** @use HandlesFluentCalls<TConfig> */
     use HandlesFluentCalls;
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public static function make(?TypeConfig $config = null): NonNullable
     {

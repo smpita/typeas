@@ -6,15 +6,15 @@ use Smpita\TypeAs\Concerns\Fluent\HandlesFluentCalls;
 use Smpita\TypeAs\TypeAs;
 
 /**
- * @template TDefault = null
+ * @template TConfig = null
  */
 class Nullable
 {
-    /** @use HandlesFluentCalls<TDefault> */
+    /** @use HandlesFluentCalls<TConfig> */
     use HandlesFluentCalls;
 
     /**
-     * @return self<TDefault>
+     * @return self<TConfig>
      */
     public static function make(?TypeConfig $config = null): Nullable
     {
