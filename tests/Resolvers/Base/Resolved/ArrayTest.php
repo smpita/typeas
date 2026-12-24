@@ -211,6 +211,29 @@ class ArrayTest extends TestCase
         $this->runAsserts($expected, $value, $options);
     }
 
+    #[Test]
+    #[Group('smpita')]
+    #[Group('typeas')]
+    public function test_arrayify_converts_null_to_empty_array_when_wrapping(): void
+    {
+        $value = null;
+        $expected = [];
+
+        $this->runAsserts($expected, $value);
+    }
+
+    #[Test]
+    #[Group('smpita')]
+    #[Group('typeas')]
+    public function test_arrayify_prefers_array_default_over_empty_for_null(): void
+    {
+        $value = null;
+        $expected = [$this->faker->sentence()];
+        $options = ['default' => $expected];
+
+        $this->runAsserts($expected, $value, $options);
+    }
+
     private function runAsserts(mixed $expected, mixed $value, array $options = []): void
     {
         // NonNullable

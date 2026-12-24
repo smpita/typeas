@@ -8,7 +8,7 @@ class ArrayResolverStub implements ArrayResolver
 {
     private string $id;
 
-    public function resolve(mixed $value, ?array $default = null, ?bool $wrap = true): array
+    public function resolve(mixed $value, ?bool $wrap = true): array
     {
         return [$this->id ??= uniqid()];
     }

@@ -1,19 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Concerns\Resolvers\Object;
 
 trait ResolvesMethods
 {
     /**
-     * @param string[] $methods
+     * @param  iterable<string>  $methods
      */
-    public function resolveMethods(object $value, array $methods): mixed
+    public function resolveMethods(object $value, iterable $methods): mixed
     {
         foreach ($methods as $method) {
-            $resolved = $this->resolveMethod($value, $method);
+            if (\method_exists($value, $method) && \is_callable([$value, $method])) {
+                $resolved = $value->{$method}();
 
-            if (! is_null($resolved)) {
-                return $resolved;
+                if (! \is_null($resolved)) {
+                    return $resolved;
+                }
             }
         }
 
@@ -22,7 +26,7 @@ trait ResolvesMethods
 
     public function resolveMethod(object $value, string $method): mixed
     {
-        if (method_exists($value, $method) && is_callable([$value, $method])) {
+        if (\method_exists($value, $method) && \is_callable([$value, $method])) {
             return $value->{$method}();
         }
 

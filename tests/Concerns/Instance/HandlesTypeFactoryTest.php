@@ -27,7 +27,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::array($value);
 
         $resolver = new class () implements ArrayResolver {
-            public function resolve(mixed $value, ?array $default = null, ?bool $wrap = true): ?array
+            public function resolve(mixed $value, ?bool $wrap = true): ?array
             {
                 return [];
             }
@@ -62,7 +62,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::bool($value);
 
         $resolver = new class () implements BoolResolver {
-            public function resolve(mixed $value, ?bool $default = null): ?bool
+            public function resolve(mixed $value): ?bool
             {
                 return ! $value;
             }
@@ -98,7 +98,7 @@ class HandlesTypeFactoryTest extends TestCase
 
         $resolver = new class () implements ClassResolver {
             private object $cache;
-            public function resolve(string $class, mixed $value, ?object $default = null): ?object
+            public function resolve(string $class, mixed $value): ?object
             {
                 return $this->cache ??= new MultiStub();
             }
@@ -133,7 +133,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::filterBool($value);
 
         $resolver = new class () implements FilterBoolResolver {
-            public function resolve(mixed $value, ?bool $default = null): ?bool
+            public function resolve(mixed $value): ?bool
             {
                 return ! TypeAs::filterBool($value);
             }
@@ -168,7 +168,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::float($value);
 
         $resolver = new class () implements FloatResolver {
-            public function resolve(mixed $value, ?float $default = null): ?float
+            public function resolve(mixed $value): ?float
             {
                 return TypeAs::float($value) + 1;
             }
@@ -203,7 +203,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::int($value);
 
         $resolver = new class () implements IntResolver {
-            public function resolve(mixed $value, ?int $default = null): ?int
+            public function resolve(mixed $value): ?int
             {
                 return TypeAs::int($value) + 1;
             }
@@ -238,7 +238,7 @@ class HandlesTypeFactoryTest extends TestCase
         $expected = TypeAs::string($value);
 
         $resolver = new class () implements StringResolver {
-            public function resolve(mixed $value, ?string $default = null): ?string
+            public function resolve(mixed $value): ?string
             {
                 return TypeAs::string($value) . 'leaked';
             }

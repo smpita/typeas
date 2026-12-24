@@ -10,15 +10,14 @@ class AsFloat implements FloatResolver
 {
     use ResolvesMethods;
 
-    public function resolve(mixed $value, ?float $default = null): ?float
+    public function resolve(mixed $value): ?float
     {
         return match (gettype($value)) {
             'double' => $value,
-            'NULL' => $default,
             'object' => $this->fromObject($value),
             'boolean', 'string', 'integer', 'resource' => floatval($value),
             default => null,
-        } ?? $default;
+        };
     }
 
     protected function fromObject(object $value): ?float
