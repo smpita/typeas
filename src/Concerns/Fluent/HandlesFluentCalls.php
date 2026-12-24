@@ -118,8 +118,7 @@ trait HandlesFluentCalls
     }
 
     /**
-     * @return self<mixed>
-     * @phpstan-this-out self<mixed>
+     * @phpstan-this-out self<TDefault>
      */
     public function import(TypeConfig $config): self
     {

@@ -15,10 +15,7 @@ class NonNullable
     use HandlesFluentCalls;
 
     /**
-     * @return ($config is null
-     *     ? self<null>
-     *     : self<mixed>
-     * )
+     * @return self<TDefault>
      */
     public static function make(?TypeConfig $config = null): NonNullable
     {
