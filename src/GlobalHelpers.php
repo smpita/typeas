@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Smpita\TypeAs\TypeAs;
 use Smpita\TypeAs\Contracts\ArrayResolver;
 use Smpita\TypeAs\Contracts\BoolResolver;

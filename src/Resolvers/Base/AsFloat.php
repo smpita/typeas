@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Resolvers\Base;
 
 use BackedEnum;
