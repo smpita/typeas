@@ -10,12 +10,11 @@ class ClassResolverStub implements ClassResolver
      * @template TClass of object
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
      * @return TClass
      *
      * @throws \Smpita\TypeAs\Exceptions\TypeAsResolutionException
      */
-    public function resolve(string $class, mixed $value, ?object $default = null): object
+    public function resolve(string $class, mixed $value): object
     {
         return $this;
     }

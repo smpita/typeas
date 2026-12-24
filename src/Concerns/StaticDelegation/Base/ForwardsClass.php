@@ -12,10 +12,14 @@ trait ForwardsClass
 
     /**
      * @template TClass of object
+     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
-     * @return TClass
+     * @param  TDefault  $default
+     * @return (TDefault is null
+     *     ? TClass
+     *     : TClass|TDefault
+     * )
      *
      * @throws TypeAsResolutionException
      */
@@ -26,10 +30,14 @@ trait ForwardsClass
 
     /**
      * @template TClass of object
+     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
-     * @return TClass|null
+     * @param  TDefault  $default
+     * @return (TDefault is null
+     *     ? TClass|null
+     *     : TClass|TDefault
+     * )
      */
     public static function nullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
     {

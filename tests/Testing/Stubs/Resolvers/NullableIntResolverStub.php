@@ -7,7 +7,7 @@ use Smpita\TypeAs\TypeAs;
 
 class NullableIntResolverStub implements IntResolver
 {
-    public function resolve(mixed $value, ?int $default = null): ?int
+    public function resolve(mixed $value): ?int
     {
         return TypeAs::int($value) + 1;
     }

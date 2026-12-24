@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Smpita\TypeAs\Concerns\Resolvers\Base;
 
 use Smpita\TypeAs\Concerns\Resolvers\HandlesResolverRegistration;
@@ -14,10 +16,14 @@ trait ResolvesClasses
 
     /**
      * @template TClass of object
+     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
-     * @return TClass
+     * @param  TDefault  $default
+     * @return (TDefault is null
+     *     ? TClass
+     *     : TClass|TDefault
+     * )
      *
      * @throws TypeAsResolutionException
      */
@@ -25,20 +31,27 @@ trait ResolvesClasses
     {
         $resolver ??= $this->resolvers()->classResolver();
 
-        return $resolver->resolve(class: $class, value: $value, default: $default) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(class: $class, value: $value)
+            ?? $default
+            ?? static::throwResolutionException($value, $resolver);
     }
 
     /**
      * @template TClass of object
+     * @template TDefault of TClass|null = null
      *
      * @param  class-string<TClass>  $class
-     * @param  TClass  $default
-     * @return TClass|null
+     * @param  TDefault  $default
+     * @return (TDefault is null
+     *     ? TClass|null
+     *     : TClass|TDefault
+     * )
      */
     public function nullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
     {
         $resolver ??= $this->resolvers()->classResolver();
 
-        return $resolver->resolve(class: $class, value: $value, default: $default);
+        return $resolver->resolve(class: $class, value: $value)
+            ?? $default;
     }
 }

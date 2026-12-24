@@ -10,15 +10,14 @@ class AsInt implements IntResolver
 {
     use ResolvesMethods;
 
-    public function resolve(mixed $value, ?int $default = null): ?int
+    public function resolve(mixed $value): ?int
     {
         return match (gettype($value)) {
             'integer' => $value,
-            'NULL' => $default,
             'boolean', 'string', 'double', 'resource' => intval($value),
             'object' => $this->fromObject($value),
             default => null,
-        } ?? $default;
+        };
     }
 
     protected function fromObject(object $value): ?int

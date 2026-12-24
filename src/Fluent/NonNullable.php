@@ -6,16 +6,25 @@ use Smpita\TypeAs\Concerns\Fluent\HandlesFluentCalls;
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
 use Smpita\TypeAs\TypeAs;
 
+/**
+ * @template TDefault = null
+ */
 class NonNullable
 {
+    /** @use HandlesFluentCalls<TDefault> */
     use HandlesFluentCalls;
 
+    /**
+     * @return ($config is null
+     *     ? self<null>
+     *     : self<mixed>
+     * )
+     */
     public static function make(?TypeConfig $config = null): NonNullable
     {
-        $config ??= new TypeConfig();
-
-        return (new NonNullable())->import($config);
+        return (new NonNullable())->import($config ?? new TypeConfig());
     }
+
 
     /**
      * @throws TypeAsResolutionException

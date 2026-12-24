@@ -19,13 +19,16 @@ trait ResolvesBools
     {
         $resolver ??= $this->resolvers()->boolResolver();
 
-        return $resolver->resolve(value: $value, default: $default) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value)
+            ?? $default
+            ?? static::throwResolutionException($value, $resolver);
     }
 
     public function nullableBool(mixed $value, ?bool $default = null, ?BoolResolver $resolver = null): ?bool
     {
         $resolver ??= $this->resolvers()->boolResolver();
 
-        return $resolver->resolve(value: $value, default: $default);
+        return $resolver->resolve(value: $value)
+            ?? $default;
     }
 }

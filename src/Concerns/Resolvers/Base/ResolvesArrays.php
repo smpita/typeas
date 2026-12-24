@@ -13,19 +13,68 @@ trait ResolvesArrays
     use ThrowsTypeAsResolutionExceptions;
 
     /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : (TDefault is array
+     *             ? TDefault
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : never))))
+     *
      * @throws TypeAsResolutionException
      */
     public function array(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): array
     {
         $resolver ??= $this->resolvers()->arrayResolver();
 
-        return $resolver->resolve(value: $value, default: $default, wrap: $wrap) ?? static::throwResolutionException($value, $resolver);
+        return $resolver->resolve(value: $value)
+            ?? ($wrap === true
+                ? (\is_null($value) ? ($default ?? []) : [$value])
+                : ($default ?? static::throwResolutionException($value, $resolver)));
     }
 
+    /**
+     * @template TValue
+     * @template TDefault of array<array-key, mixed>|null = null
+     * @template TWrap of bool|null = true
+     *
+     * @param  TValue  $value
+     * @param  TDefault  $default
+     * @param  TWrap  $wrap
+     * @return (TValue is array
+     *     ? TValue
+     *     : (TWrap is true
+     *         ? (TValue is null
+     *             ? (TDefault is array
+     *                 ? TDefault
+     *                 : array{})
+     *             : (TValue is object
+     *                 ? array<array-key, mixed>
+     *                 : array{TValue}))
+     *         : TDefault))
+     */
     public function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
         $resolver ??= $this->resolvers()->arrayResolver();
 
-        return $resolver->resolve(value: $value, default: $default, wrap: $wrap);
+        return $resolver->resolve(value: $value)
+            ?? ($wrap === true
+                ? (\is_null($value) ? ($default ?? []) : [$value])
+                : $default);
     }
 }
