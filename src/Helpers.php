@@ -29,19 +29,19 @@ function type(mixed $value): NonNullable
  * @param  TWrap  $wrap
  * @return (TValue is array
  *     ? TValue
- *     : (TWrap is true
- *         ? (TValue is null
+ *     : (TWrap is false
+ *         ? (TDefault is array
+ *             ? TDefault
+ *             : (TValue is object
+ *                 ? array<array-key, mixed>
+ *                 : never))
+ *         : (TValue is null
  *             ? (TDefault is array
  *                 ? TDefault
  *                 : array{})
  *             : (TValue is object
  *                 ? array<array-key, mixed>
- *                 : array{TValue}))
- *         : (TDefault is array
- *             ? TDefault
- *             : (TValue is object
- *                 ? array<array-key, mixed>
- *                 : never))))
+ *                 : array{TValue}))))
  *
  * @throws TypeAsResolutionException
  */
@@ -60,15 +60,15 @@ function asArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver 
  * @param  TWrap  $wrap
  * @return (TValue is array
  *     ? TValue
- *     : (TWrap is true
- *         ? (TValue is null
+ *     : (TWrap is false
+ *         ? TDefault
+ *         : (TValue is null
  *             ? (TDefault is array
  *                 ? TDefault
  *                 : array{})
  *             : (TValue is object
  *                 ? array<array-key, mixed>
- *                 : array{TValue}))
- *         : TDefault))
+ *                 : array{TValue}))))
  */
 function asNullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
 {

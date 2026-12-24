@@ -190,6 +190,18 @@ class ArrayTest extends TestCase
     #[Test]
     #[Group('smpita')]
     #[Group('typeas')]
+    public function test_arrayify_null_wrap_does_not_disable_wrapping(): void
+    {
+        $value = $this->faker->sentence();
+        $expected = [$value];
+        $options = ['wrap' => null];
+
+        $this->runAsserts($expected, $value, $options);
+    }
+
+    #[Test]
+    #[Group('smpita')]
+    #[Group('typeas')]
     public function test_will_return_defaults_when_has_default_and_not_wrapping(): void
     {
         $value = '';
