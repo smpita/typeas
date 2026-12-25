@@ -23,11 +23,11 @@ Easily type your `mixed` signatures. Perfect for static analysis!
   - [Installation](#installation)
   - [Resolving Types](#resolving-types)
   - [Array Wrapping](#array-wrapping)
-- [Fluent Syntax](#fluent-syntax)
+  - [Fluent Syntax](#fluent-syntax)
   - [Custom Exceptions](#custom-exceptions)
   - [Custom Resolvers](#custom-resolvers)
-- [Enum / Object Resolution](#enum--object-resolution)
-- [Helpers](#helpers)
+  - [Enum / Object Resolution](#enum--object-resolution)
+  - [Helpers](#helpers)
 - [Upgrade Guide](docs/upgrading.md)
 - [Deprecations](#deprecations)
 - [Testing](#testing)
@@ -62,8 +62,7 @@ Pass a mixed variable to get a typed variable.
 use Smpita\TypeAs\TypeAs;
 
 // Throws \Smpita\TypeAs\Exceptions\TypeAsResolutionException if $mixed can't resolve to the type.
-// array() wraps non-iterables by default instead of throwing. See Array Wrapping.
-$array = TypeAs::array($mixed);
+$array = TypeAs::array($mixed); // wraps non-iterables by default instead of throwing. See Array Wrapping.
 $bool = TypeAs::bool($mixed);
 $class = TypeAs::class(Expected::class, $mixed);
 $float = TypeAs::float($mixed);

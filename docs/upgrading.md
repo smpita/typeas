@@ -6,9 +6,14 @@ Reference: [Deprecations](signatures.md#deprecations)
 ## v5.0.0
 
 ### Overview
-- Bug fix: `array(null)` now produces `[]` instead of `[null]` when wrapping is enabled.
-- Bug fix: `array($mixed, wrap: null)` is no longer interpreted as `wrap: false`.
-- New behavior: All resolvers
+- [Breaking change](#global-resolver-registration): global resolver registration removed; [inject resolvers at each call site](../README.md#using-custom-resolvers).
+- [Breaking change](#nullable-resolvers-removed): nullable resolvers removed; the primary resolver now covers nullable methods too.
+- [Breaking change](#resolver-method-signature-changes): resolver `resolve()` signatures changed; the `$default` and `$wrap` parameters were removed.
+- [Breaking change](#removed-abstractsresolverphp-base-class): the `Abstracts/Resolver` base class removed; custom resolvers implement a `Contracts` interface instead.
+- [New behavior](#resolvers): all resolvers only resolve; they never throw, or handle defaults. `null` signals failure.
+- [New behavior](#resolvers): backed enums cast through their backing value during `bool`, `filterBool`, `float`, `int`, and `string` resolution; previously these threw.
+- [Bug fix](#array-resolution): `array(null)` now produces `[]` instead of `[null]` when wrapping is enabled.
+- [Bug fix](#array-resolution): `array($mixed, wrap: null)` is no longer interpreted as `wrap: false`.
 
 ### Global Resolver Registration
 
