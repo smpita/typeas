@@ -113,7 +113,7 @@ function asClass(string $class, mixed $value, ?object $default = null, ?ClassRes
  *     : TClass|TDefault
  * )
  */
-function asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): object
+function asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
 {
     return TypeAs::nullableClass($class, $value, $default, $resolver);
 }
