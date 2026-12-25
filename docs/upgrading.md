@@ -163,5 +163,5 @@ TypeAs::nullableClass($mixed, $class);
 
 // With
 TypeAs::class($class, $mixed);
-TypeAs::nullableClass($mixed, $class);
+TypeAs::nullableClass($class, $mixed);
 ```
