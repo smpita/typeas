@@ -77,7 +77,7 @@ Smpita\TypeAs::onError(?string $message = null, ?string $exception = null): Type
 
 ```php
 \Smpita\TypeAs\TypeAs::type(mixed $value): NonNullable
-\Smpita\TypeAs\TypeAs::type($mixed)->onError(?string $message = null, ?string $exception = null): NonNullable;
+\Smpita\TypeAs\TypeAs::type(mixed $value)->onError(?string $message = null, ?string $exception = null): NonNullable;
 ```
 
 #### `\Smpita\TypeAs\Concerns\Fluent\HandlesFluentCalls`
