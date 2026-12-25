@@ -22,11 +22,11 @@ Easily type your `mixed` signatures. Perfect for static analysis!
 - [Quick Start](#quick-start)
   - [Installation](#installation)
   - [Resolving Types](#resolving-types)
-  - [Fluent Syntax](#fluent-syntax)
   - [Array Wrapping](#array-wrapping)
+  - [Fluent Syntax](#fluent-syntax)
   - [Custom Exceptions](#custom-exceptions)
   - [Custom Resolvers](#custom-resolvers)
-  - [Enum / Object Resolution](#enum-object-resolution)
+  - [Enum / Object Resolution](#enum--object-resolution)
   - [Helpers](#helpers)
 - [Upgrade Guide](docs/upgrading.md)
 - [Deprecations](#deprecations)
@@ -50,6 +50,8 @@ composer require smpita/typeas
 
 See [SIGNATURES](docs/signatures.md) for the full list of methods and signatures.
 
+Upgrading? See the [Upgrade Guide](docs/upgrading.md) for breaking changes.
+
 ### Resolving types
 
 [SIGNATURES#resolving](docs/signatures.md#resolving)
@@ -59,8 +61,8 @@ Pass a mixed variable to get a typed variable.
 ```php
 use Smpita\TypeAs\TypeAs;
 
-// Throws \Smpita\TypeAs\TypeAsResolutionException if $mixed can't resolve to the type.
-$array = TypeAs::array($mixed);
+// Throws \Smpita\TypeAs\Exceptions\TypeAsResolutionException if $mixed can't resolve to the type.
+$array = TypeAs::array($mixed); // wraps non-iterables by default instead of throwing. See Array Wrapping.
 $bool = TypeAs::bool($mixed);
 $class = TypeAs::class(Expected::class, $mixed);
 $float = TypeAs::float($mixed);
@@ -117,7 +119,7 @@ TypeAs::array(['example']); // returns ['example']
 
 /**
  * Disable array wrapping to get exceptions.
- * These throw \Smpita\TypeAs\TypeAsResolutionException
+ * These throw \Smpita\TypeAs\Exceptions\TypeAsResolutionException
  */
 TypeAs::array('example', wrap: false);
 TypeAs::array('example', null, null, false);
@@ -252,12 +254,14 @@ Use `onError()` to customize the throw message or exception.
 use Smpita\TypeAs\TypeAs;
 
 // Static API
+// array() wraps by default, so disable wrapping to force a throw.
 TypeAs::onError('Expected iterable, received %s', CustomResolutionException::class)
-    ->array($mixed);
+    ->array($mixed, wrap: false);
 
 // Fluent API
 TypeAs::type($mixed)
     ->onError('Expected iterable, received %s', CustomResolutionException::class)
+    ->noWrap()
     ->asArray();
 ```
 
@@ -276,15 +280,15 @@ onError(null, CustomResolutionException::class)
 
 ### Custom Resolvers
 
-[SIGNATURES#resolver-registration](docs/signatures.md#resolver-registration)
-
 Each base type has an associated interface located in `Smpita\TypeAs\Contracts` which you can implement to make your own resolvers.
 
-Simply implement the interface, then either register the resolver or use it in the resolver method.
+Resolvers only resolve. They never throw; return `null` to signal failure. Non-nullable methods throw when `null` is returned by a resolver, nullable methods and defaults pass it through.
+
+Simply implement the interface, then inject the resolver at any call site that needs it.
 
 ### Interfaces
 
-All resolvers extend the same interfaces. Non-nullable methods throw when `null` is returned by a resolver.
+All resolver contracts extend `Smpita\TypeAs\Contracts\TypeAsResolver`.
 
 - `Smpita\TypeAs\Contracts\ArrayResolver`
 - `Smpita\TypeAs\Contracts\BoolResolver`
@@ -296,6 +300,8 @@ All resolvers extend the same interfaces. Non-nullable methods throw when `null`
 
 ### Creating Custom Resolvers
 
+Returning null signals failure. The framework will handle returning defaults and throwing.
+
 ```php
 use Smpita\TypeAs\Contracts\StringResolver;
 
@@ -304,13 +310,11 @@ class CustomStringResolver implements StringResolver
     /**
      * Return null when unresolvable for default error handling.
      */
-    public function resolve(mixed $value, ?string $default = null): ?string
+    public function resolve(mixed $value): ?string
     {
         /**
          * Your logic here
          *
-         * Note:
-         * The resolver is responsible for returning $default when appropriate.
          * See \Smpita\TypeAs\Resolvers for examples.
          */
     }
@@ -370,6 +374,16 @@ Objects may hook resolution by implementing magic `__to{Type}()` or regular `to{
 | AsFloat | `__toFloat`, `toFloat` |
 | AsInt | `__toInteger`, `__toInt`, `toInteger`, `toInt` |
 | AsString | `__toString`, `toString` |
+
+```php
+use Smpita\TypeAs\TypeAs;
+
+enum Suit: string { case Hearts = 'hearts'; }
+enum Keys: string { case Secure = '4'; }
+
+TypeAs::string(Suit::Hearts); // returns 'hearts'
+TypeAs::int(Keys::Secure); // returns 4
+```
 
 ---
 

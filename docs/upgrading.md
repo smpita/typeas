@@ -5,6 +5,16 @@ Reference: [Deprecations](signatures.md#deprecations)
 
 ## v5.0.0
 
+### Overview
+- [Breaking change](#global-resolver-registration): global resolver registration removed; [inject resolvers at each call site](../README.md#using-custom-resolvers).
+- [Breaking change](#nullable-resolvers-removed): nullable resolvers removed; the primary resolver now covers nullable methods too.
+- [Breaking change](#resolver-method-signature-changes): resolver `resolve()` signatures changed; the `$default` and `$wrap` parameters were removed.
+- [Breaking change](#removed-abstractsresolverphp-base-class): the `Abstracts/Resolver` base class removed; custom resolvers implement a `Contracts` interface instead.
+- [New behavior](#resolvers): all resolvers only resolve; they never throw, or handle defaults. `null` signals failure.
+- [New behavior](#resolvers): backed enums cast through their backing value during `bool`, `filterBool`, `float`, `int`, and `string` resolution; previously these threw.
+- [Bug fix](#array-resolution): `array(null)` now produces `[]` instead of `[null]` when wrapping is enabled.
+- [Bug fix](#array-resolution): `array($mixed, wrap: null)` is no longer interpreted as `wrap: false`.
+
 ### Global Resolver Registration
 
 Global resolver registration methods have been removed due to unavoidable state leaks when dependencies also set global resolvers.
@@ -24,16 +34,41 @@ Search for:
 - `setNullableFloatResolver()`
 - `setNullableIntResolver()`
 - `setNullableStringResolver()`
+- `resetResolvers()`
 
-### Resolvers
+### Nullable Resolvers Removed
 
-The resolvers received the following updates:
-- All resolvers now hunt for `__to{Type}` and `to{Type}`.
-- Method calls use `method_exists()` and `is_callable()` as gate.
-- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `int` and `string` resolution.
+Registered resolvers now apply to both the non-nullable and nullable methods. There are no separate nullable resolvers.
 
-### Resolver method signature changes
-All resolver `resolve()` return types are now nullable.
+Search for:
+- `NullableArrayResolver`
+- `NullableBoolResolver`
+- `NullableClassResolver`
+- `NullableFloatResolver`
+- `NullableIntResolver`
+- `NullableStringResolver`
+- `AsNullableArray`
+- `AsNullableBool`
+- `AsNullableClass`
+- `AsNullableFloat`
+- `AsNullableInt`
+- `AsNullableString`
+- `AsNullableFilterBool`
+- `Resolvers\Extensions`
+
+```php
+// Replace
+class CustomResolver implements NullableBoolResolver {}
+
+// With
+class CustomResolver implements BoolResolver {}
+```
+
+The built-in `AsFilterBool` moved from `Resolvers\Extensions` to `Resolvers\Base`.
+
+### Resolver Method Signature Changes
+
+All resolver `resolve()` signatures changed: the `$default` and `$wrap` parameters were removed, return types are now nullable, and resolvers signal failure by returning `null` instead of throwing.
 
 ```php
 // Replace
@@ -45,23 +80,32 @@ public function resolve(mixed $value, ?int $default = null): int;
 public function resolve(mixed $value, ?string $default = null): string;
 
 // With
-public function resolve(mixed $value, ?array $default = null, ?bool $wrap = true): ?array;
-public function resolve(mixed $value, ?bool $default = null): ?bool;
-public function resolve(string $class, mixed $value, ?object $default = null): ?object; // @return TClass|null
-public function resolve(mixed $value, ?float $default = null): ?float;
-public function resolve(mixed $value, ?int $default = null): ?int;
-public function resolve(mixed $value, ?string $default = null): ?string;
+public function resolve(mixed $value): ?array;
+public function resolve(mixed $value): ?bool;
+public function resolve(string $class, mixed $value): ?object; // @return TClass|null
+public function resolve(mixed $value): ?float;
+public function resolve(mixed $value): ?int;
+public function resolve(mixed $value): ?string;
 ```
 
-Note: `ClassResolver::resolve()` has no native return type; the change is in its docblock.
+Note: `ClassResolver::resolve()` now has a native `?object` return type. A `FilterBoolResolver` contract is new: `resolve(mixed $value): ?bool`.
 
-### Removed Abstracts/Resolver.php base class
-- The deprecated `Abstracts/Resolver.php` base class is removed.
+### Resolvers
+
+The resolvers received the following updates:
+- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `bool`, `filterBool`, `float`, `int`, and `string` resolution. Previously `int`, `string`, and `float` of a backed enum threw a `TypeAsResolutionException`, and `bool()` of an enum was always `true`.
+- `bool` and `filterBool` now hunt for `__toBool()` and `toBool()` on objects; `int` also hunts for `__toInt()` and `toInt()`.
+- Method calls use `method_exists()` and `is_callable()` as gate.
+
+### Array Resolution
+
+- `array(null)` and `nullableArray(null)` now return `[]`; they previously wrapped to `[null]`.
+- `wrap: null` is now treated as `true` and wraps; it was previously treated as `false`.
+
+### Removed Abstracts/Resolver.php Base Class
+- The `Abstracts/Resolver.php` base class is removed.
+- Custom resolvers must implement a `Smpita\TypeAs\Contracts` interface and return `null` to signal failure.
 - Throwing Exceptions has been removed as a resolvers concern.
-- Custom resolvers may return `null` to interact with exception handler, but must implement a `Smpita\TypeAs\Contracts` interface.
-
-### Custom error handling
-Use the new `onError()` to customize the thrown message or exception. See [Custom Exceptions](../README.md#custom-exceptions). Exceptions must extend `TypeAsResolutionException`.
 
 ---
 
@@ -89,7 +133,7 @@ TypeAs::carbon($mixed, $tz);
 TypeAs::nullableCarbon($mixed, $tz);
 
 // With
-$carbon = \Carbon\Carbon::parse($mixed, $tx);
+$carbon = \Carbon\Carbon::parse($mixed, $tz);
 TypeAs::class(\Carbon\Carbon::class, $carbon);
 TypeAs::nullableClass(\Carbon\Carbon::class, $carbon);
 ```
@@ -102,7 +146,7 @@ TypeAs::setCarbonResolver($resolver);
 TypeAs::setNullableCarbonResolver($resolver);
 
 // with this but at the previous TypeAs::carbon() calls.
-$carbon = $resolver->resolve($mixed, $tx);
+$carbon = $resolver->resolve($mixed, $tz);
 TypeAs::class(\Carbon\Carbon::class, $carbon);
 TypeAs::nullableClass(\Carbon\Carbon::class, $carbon);
 ```
@@ -110,11 +154,12 @@ TypeAs::nullableClass(\Carbon\Carbon::class, $carbon);
 ---
 
 ## v2.0.0
-If you use the class methods, you will encounter a breaking change.
+
+If you use the class method with positional parameters, you will encounter a breaking change. The `$class` and `$value` parameters swapped order.
 ```php
 // Replace
-TypeAs::asClass($mixed, $class);
-TypeAs::asNullableClass($mixed, $class);
+TypeAs::class($mixed, $class);
+TypeAs::nullableClass($mixed, $class);
 
 // With
 TypeAs::class($class, $mixed);

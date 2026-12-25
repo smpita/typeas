@@ -8,8 +8,8 @@
 - Nullable methods never throw; they return `null` instead.
 - Providing a `default` suppresses throwing: the default is returned when the value cannot be resolved.
 - Resolvers signal failure by returning `null`. Non-nullable methods convert that into a throw; nullable methods and defaults pass it through.
-- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during resolution.
-- Objects may hook resolution by implementing `__toArray`/`toArray`, `__toFloat`/`toFloat`, `__toInteger`/`__toInt`/`toInteger`/`toInt`, `__toString`/`toString`, or `__toBool`/`toBool`. Method calls are gated by `is_callable()`.
+- Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `bool`, `filterBool`, `float`, `int`, and `string` resolution.
+- Objects may hook resolution by implementing `__toArray`/`toArray`, `__toBool`/`toBool`, `__toFloat`/`toFloat`, `__toInteger`/`__toInt`/`toInteger`/`toInt`, or `__toString`/`toString`.
 - Use `onError(message, exception)` to customize the thrown message or swap in an exception that extends `TypeAsResolutionException`.
 
 #### Array
@@ -76,14 +76,13 @@ Smpita\TypeAs::onError(?string $message = null, ?string $exception = null): Type
 #### TypeAs
 
 ```php
-\Smpita\TypeAs\TypeAs::type($mixed): NonNullable
-\Smpita\TypeAs\TypeAs::type($mixed)->onError(?string $message = null, ?string $exception = null): NonNullable;
+\Smpita\TypeAs\TypeAs::type(mixed $value): NonNullable
+\Smpita\TypeAs\TypeAs::type(mixed $value)->onError(?string $message = null, ?string $exception = null): NonNullable;
 ```
 
 #### `\Smpita\TypeAs\Concerns\Fluent\HandlesFluentCalls`
 Trait methods common to NonNullable and Nullable
 ```php
-make(?\Smpita\TypeAs\Fluent\TypeConfig $config = null): self
 copy(): self
 import(\Smpita\TypeAs\Fluent\TypeConfig $config): self
 config(): \Smpita\TypeAs\Fluent\TypeConfig
@@ -92,8 +91,8 @@ nullable(): \Smpita\TypeAs\Fluent\Nullable
 
 type(mixed $value): self
 default(mixed $default): self
-using(null|ArrayResolver|BoolResolver|ClassResolver|FloatResolver|IntResolver|StringResolver $resolver): self
-wrap(bool $enabled = true): self
+using(null|ArrayResolver|BoolResolver|ClassResolver|FilterBoolResolver|FloatResolver|IntResolver|StringResolver $resolver): self
+wrap(?bool $enabled = true): self
 noWrap(): self // Inverse wrapper of wrap()
 
 onError(?string $message = null, ?string $exception = null): self
@@ -102,6 +101,7 @@ onError(?string $message = null, ?string $exception = null): self
 #### `\Smpita\TypeAs\Fluent\NonNullable`
 
 ```php
+make(?\Smpita\TypeAs\Fluent\TypeConfig $config = null): NonNullable
 asArray(): array
 asBool(): bool
 asFilterBool(): bool
@@ -114,6 +114,7 @@ asString(): string
 #### `\Smpita\TypeAs\Fluent\Nullable`
 
 ```php
+make(?\Smpita\TypeAs\Fluent\TypeConfig $config = null): Nullable
 asArray(): ?array
 asBool(): ?bool
 asFilterBool(): ?bool
@@ -124,6 +125,10 @@ asString(): ?string
 ```
 
 ### Helpers
+
+```php
+\Smpita\TypeAs\type(mixed $value): \Smpita\TypeAs\Fluent\NonNullable
+```
 
 #### Array
 
@@ -150,7 +155,7 @@ asString(): ?string
 ```php
 \Smpita\TypeAs\asClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null)
 
-\Smpita\TypeAs\asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
+\Smpita\TypeAs\asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null)
 ```
 
 #### Float
@@ -190,7 +195,7 @@ See the [Upgrade Guide](upgrading.md#Upgrading) for tips on how to handle deprec
 #### Global Resolver registration
 
 ```php
-// DEPRECATED in v5.0.0, REMOVED in v5.0.0
+// REMOVED in v5.0.0
 
 // Statics
 Smpita\TypeAs::useDefaultResolvers(): void
@@ -211,43 +216,29 @@ Smpita\TypeAs::setNullableStringResolver(?\Smpita\TypeAs\Contracts\NullableStrin
 
 // Fluent
 type()->config()->resetResolvers(): void
-
-type($mixed)->config()->setArrayResolver(?\Smpita\TypeAs\Contracts\ArrayResolver $resolver): void
-type($mixed)->config()->setBoolResolver(?\Smpita\TypeAs\Contracts\BoolResolver $resolver): void
-type($mixed)->config()->setClassResolver(?\Smpita\TypeAs\Contracts\ClassResolver $resolver): void
-type($mixed)->config()->setFloatResolver(?\Smpita\TypeAs\Contracts\FloatResolver $resolver): void
-type($mixed)->config()->setIntResolver(?\Smpita\TypeAs\Contracts\IntResolver $resolver): void
-type($mixed)->config()->setStringResolver(?\Smpita\TypeAs\Contracts\StringResolver $resolver): void
-
-type($mixed)->config()->setNullableArrayResolver(?\Smpita\TypeAs\Contracts\NullableArrayResolver $resolver): void
-type($mixed)->config()->setNullableBoolResolver(?\Smpita\TypeAs\Contracts\NullableBoolResolver $resolver): void
-type($mixed)->config()->setNullableClassResolver(?\Smpita\TypeAs\Contracts\NullableClassResolver $resolver): void
-type($mixed)->config()->setNullableFloatResolver(?\Smpita\TypeAs\Contracts\NullableFloatResolver $resolver): void
-type($mixed)->config()->setNullableIntResolver(?\Smpita\TypeAs\Contracts\NullableIntResolver $resolver): void
-type($mixed)->config()->setNullableStringResolver(?\Smpita\TypeAs\Contracts\NullableStringResolver $resolver): void
 ```
 
 ```php
-// DEPRECATED in v5.0.0, UPDATED in v5.0.0
-// Promoted nullable resolvers to primary resolvers
+// UPDATED in v5.0.0
+// Promoted nullable resolvers to primary resolvers; removed Nullable*Resolver contracts
 
-Smpita\TypeAs::nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
+Smpita\TypeAs::nullableArray(mixed $value, ?array $default = null, ?NullableArrayResolver $resolver = null, ?bool $wrap = true): ?array
 
-Smpita\TypeAs::nullableBool(mixed $value, ?bool $default = null, ?BoolResolver $resolver = null): ?bool
+Smpita\TypeAs::nullableBool(mixed $value, ?bool $default = null, ?NullableBoolResolver $resolver = null): ?bool
 
-Smpita\TypeAs::nullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
+Smpita\TypeAs::nullableClass(string $class, mixed $value, ?object $default = null, ?NullableClassResolver $resolver = null)
 
-Smpita\TypeAs::nullableFloat(mixed $value, ?float $default = null, ?FloatResolver $resolver = null): ?float
+Smpita\TypeAs::nullableFloat(mixed $value, ?float $default = null, ?NullableFloatResolver $resolver = null): ?float
 
-Smpita\TypeAs::nullableInt(mixed $value, ?int $default = null, ?IntResolver $resolver = null): ?int
+Smpita\TypeAs::nullableInt(mixed $value, ?int $default = null, ?NullableIntResolver $resolver = null): ?int
 
-Smpita\TypeAs::nullableString(mixed $value, ?string $default = null, ?StringResolver $resolver = null): ?string
+Smpita\TypeAs::nullableString(mixed $value, ?string $default = null, ?NullableStringResolver $resolver = null): ?string
 ```
 
 ### Array
 
 ```php
-// DEPRECATED in v4.0.0, UPDATED in v4.0.0
+// UPDATED in v4.0.0
 // Swapped order of $wrap and $resolver parameters
 
 Smpita\TypeAs::array(mixed $value, ?array $default = null, bool|array $wrap = true, ?ArrayResolver $resolver = null): array
@@ -263,7 +254,7 @@ Smpita\TypeAs::nullableArray(mixed $value, ?array $default = null, bool|array $w
 
 Smpita\TypeAs::carbon(mixed $value, DateTimeZone|string|null $tz = null, Carbon $default = null, CarbonResolver $resolver = null): Carbon
 
-Smpita\TypeAs::nullableCarbon(mixed $value, DateTimeZone|string|null $tz = null, Carbon $default = null, NullableCarbonResolver $resolver = null): ?
+Smpita\TypeAs::nullableCarbon(mixed $value, DateTimeZone|string|null $tz = null, Carbon $default = null, NullableCarbonResolver $resolver = null): ?Carbon
 
 Smpita\TypeAs::setCarbonResolver(?\Smpita\TypeAs\Contracts\CarbonResolver $resolver): void
 
@@ -276,7 +267,6 @@ Smpita\TypeAs::setNullableCarbonResolver(?\Smpita\TypeAs\Contracts\NullableCarbo
 // DEPRECATED in v1.0.1, UPDATED in v2.0.0
 // Swapped order of $value and $class parameters
 
-\Smpita\TypeAs\asClass(mixed $value, string $class, object $default = null): object
-
-\Smpita\TypeAs\asNullableClass(mixed $value, string $class, object $default = null): ?object
+Smpita\TypeAs::class(mixed $value, string $class, object $default = null)
+Smpita\TypeAs::nullableClass(mixed $value, string $class, object $default = null)
 ```
