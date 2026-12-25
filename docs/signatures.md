@@ -241,9 +241,9 @@ Smpita\TypeAs::nullableString(mixed $value, ?string $default = null, ?NullableSt
 // DEPRECATED in v4.0.0, UPDATED in v4.0.0
 // Swapped order of $wrap and $resolver parameters
 
-Smpita\TypeAs::array(mixed $value, bool|array $wrap = true, ?ArrayResolver $resolver = null): array
+Smpita\TypeAs::array(mixed $value, ?array $default = null, bool|array $wrap = true, ?ArrayResolver $resolver = null): array
 
-Smpita\TypeAs::nullableArray(mixed $value, bool|array $wrap = true, ?NullableArrayResolver $resolver = null): ?array
+Smpita\TypeAs::nullableArray(mixed $value, ?array $default = null, bool|array $wrap = true, ?NullableArrayResolver $resolver = null): ?array
 ```
 
 ### Carbon
