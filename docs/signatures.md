@@ -153,9 +153,9 @@ asString(): ?string
 #### Class
 
 ```php
-\Smpita\TypeAs\asClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null)
+\Smpita\TypeAs\asClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): object
 
-\Smpita\TypeAs\asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null)
+\Smpita\TypeAs\asNullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
 ```
 
 #### Float
