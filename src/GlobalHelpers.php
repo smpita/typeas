@@ -132,6 +132,9 @@ if (!function_exists('asNullableClass')) {
 }
 
 if (!function_exists('asFilterBool')) {
+    /**
+     * @throws TypeAsResolutionException
+     */
     function asFilterBool(mixed $value, ?bool $default = null, ?FilterBoolResolver $resolver = null): bool
     {
         return TypeAs::filterBool($value, $default, $resolver);
