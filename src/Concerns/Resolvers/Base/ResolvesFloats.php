@@ -4,22 +4,23 @@ declare(strict_types=1);
 
 namespace Smpita\TypeAs\Concerns\Resolvers\Base;
 
-use Smpita\TypeAs\Concerns\Resolvers\HandlesResolverRegistration;
 use Smpita\TypeAs\Contracts\FloatResolver;
 use Smpita\TypeAs\Concerns\ThrowsTypeAsResolutionExceptions;
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
+use Smpita\TypeAs\Config\Resolvers;
 
 trait ResolvesFloats
 {
-    use HandlesResolverRegistration;
     use ThrowsTypeAsResolutionExceptions;
+
+    private FloatResolver $floatResolver;
 
     /**
      * @throws TypeAsResolutionException
      */
     public function float(mixed $value, ?float $default = null, ?FloatResolver $resolver = null): float
     {
-        $resolver ??= $this->resolvers()->floatResolver();
+        $resolver ??= $this->floatResolver ??= Resolvers::floatResolver();
 
         return $resolver->resolve(value: $value)
             ?? $default
@@ -28,7 +29,7 @@ trait ResolvesFloats
 
     public function nullableFloat(mixed $value, ?float $default = null, ?FloatResolver $resolver = null): ?float
     {
-        $resolver ??= $this->resolvers()->floatResolver();
+        $resolver ??= $this->floatResolver ??= Resolvers::floatResolver();
 
         return $resolver->resolve(value: $value)
             ?? $default;

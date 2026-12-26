@@ -12,31 +12,33 @@ class AsFilterBool implements FilterBoolResolver
 {
     use ResolvesMethods;
 
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toBool', 'toBool'];
+
     public function resolve(mixed $value): ?bool
     {
-        return match (gettype($value)) {
-            'boolean' => $value,
-            'NULL' => null,
-            'object' => $this->fromObject($value),
-            default => $this->filterBool($value),
-        };
-    }
-
-    protected function fromObject(object $value): ?bool
-    {
-        if ($value instanceof BackedEnum) {
-            return $this->filterBool($value->value);
+        if (\is_bool($value)) {
+            return $value;
         }
 
-        $resolved = $this->resolveMethods($value, ['__toBool', 'toBool']);
+        if (\is_null($value)) {
+            return null;
+        }
 
-        return is_bool($resolved)
-            ? $resolved
-            : null;
-    }
+        if (\is_object($value)) {
+            if ($value instanceof BackedEnum) {
+                return \filter_var($value->value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE);
+            }
 
-    protected function filterBool(mixed $value): ?bool
-    {
-        return filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE);
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            if (\is_bool($resolved)) {
+                return $resolved;
+            }
+
+            return null;
+        }
+
+        return \filter_var($value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE);
     }
 }

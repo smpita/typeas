@@ -12,26 +12,49 @@ class AsString implements StringResolver
 {
     use ResolvesMethods;
 
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toString', 'toString'];
+
     public function resolve(mixed $value): ?string
     {
-        return match (gettype($value)) {
-            'string' => $value,
-            'object' => $this->fromObject($value),
-            'boolean', 'integer', 'double', 'resource' => strval($value),
-            default => null,
-        };
-    }
-
-    protected function fromObject(object $value): ?string
-    {
-        if ($value instanceof BackedEnum) {
-            return strval($value->value);
+        if (\is_string($value)) {
+            return $value;
         }
 
-        $resolved = $this->resolveMethods($value, ['__toString', 'toString']);
+        if (\is_null($value)) {
+            return null;
+        }
 
-        return is_string($resolved)
-            ? $resolved
-            : null;
+        if (\is_object($value)) {
+            if ($value instanceof BackedEnum) {
+                return \strval($value->value);
+            }
+
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            if (\is_string($resolved)) {
+                return $resolved;
+            }
+
+            return null;
+        }
+
+        if (\is_bool($value)) {
+            return \strval($value);
+        }
+
+        if (\is_int($value)) {
+            return \strval($value);
+        }
+
+        if (\is_float($value)) {
+            return \strval($value);
+        }
+
+        if (\is_resource($value)) {
+            return \strval($value);
+        }
+
+        return null;
     }
 }

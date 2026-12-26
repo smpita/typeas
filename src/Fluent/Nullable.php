@@ -31,7 +31,7 @@ class Nullable
         )->nullableArray(
             value: $this->config()->fromValue,
             default: TypeAs::nullableArray($this->config()->defaultTo, wrap: false),
-            resolver: $this->config()->resolvers()->arrayResolver(),
+            resolver: $this->config()->arrayResolver,
             wrap: $this->config()->arrayWrap,
         );
     }
@@ -44,7 +44,7 @@ class Nullable
         )->nullableBool(
             value: $this->config()->fromValue,
             default: TypeAs::nullableBool($this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->boolResolver(),
+            resolver: $this->config()->boolResolver,
         );
     }
 
@@ -56,7 +56,7 @@ class Nullable
         )->nullableFilterBool(
             value: $this->config()->fromValue,
             default: TypeAs::nullableFilterBool($this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->filterBoolResolver(),
+            resolver: $this->config()->filterBoolResolver,
         );
     }
 
@@ -75,7 +75,7 @@ class Nullable
             class: $class,
             value: $this->config()->fromValue,
             default: TypeAs::nullableClass(class: $class, value: $this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->classResolver(),
+            resolver: $this->config()->classResolver,
         );
     }
 
@@ -87,7 +87,7 @@ class Nullable
         )->nullableFloat(
             value: $this->config()->fromValue,
             default: TypeAs::nullableFloat($this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->floatResolver(),
+            resolver: $this->config()->floatResolver,
         );
     }
 
@@ -99,7 +99,7 @@ class Nullable
         )->nullableInt(
             value: $this->config()->fromValue,
             default: TypeAs::nullableInt($this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->intResolver(),
+            resolver: $this->config()->intResolver,
         );
     }
 
@@ -111,7 +111,7 @@ class Nullable
         )->nullableString(
             value: $this->config()->fromValue,
             default: TypeAs::nullableString($this->config()->defaultTo),
-            resolver: $this->config()->resolvers()->stringResolver(),
+            resolver: $this->config()->stringResolver,
         );
     }
 }

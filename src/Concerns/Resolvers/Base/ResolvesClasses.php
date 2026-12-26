@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace Smpita\TypeAs\Concerns\Resolvers\Base;
 
-use Smpita\TypeAs\Concerns\Resolvers\HandlesResolverRegistration;
 use Smpita\TypeAs\Concerns\ThrowsTypeAsResolutionExceptions;
 use Smpita\TypeAs\Contracts\ClassResolver;
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
+use Smpita\TypeAs\Config\Resolvers;
 
 trait ResolvesClasses
 {
-    use HandlesResolverRegistration;
     use ThrowsTypeAsResolutionExceptions;
+
+    private ClassResolver $classResolver;
 
     /**
      * @template TClass of object
@@ -25,7 +26,7 @@ trait ResolvesClasses
      */
     public function class(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): object
     {
-        $resolver ??= $this->resolvers()->classResolver();
+        $resolver ??= $this->classResolver ??= Resolvers::classResolver();
 
         return $resolver->resolve(class: $class, value: $value)
             ?? $default
@@ -45,7 +46,7 @@ trait ResolvesClasses
      */
     public function nullableClass(string $class, mixed $value, ?object $default = null, ?ClassResolver $resolver = null): ?object
     {
-        $resolver ??= $this->resolvers()->classResolver();
+        $resolver ??= $this->classResolver ??= Resolvers::classResolver();
 
         return $resolver->resolve(class: $class, value: $value)
             ?? $default;

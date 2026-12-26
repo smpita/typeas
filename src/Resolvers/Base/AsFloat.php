@@ -12,26 +12,49 @@ class AsFloat implements FloatResolver
 {
     use ResolvesMethods;
 
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toFloat', 'toFloat'];
+
     public function resolve(mixed $value): ?float
     {
-        return match (gettype($value)) {
-            'double' => $value,
-            'object' => $this->fromObject($value),
-            'boolean', 'string', 'integer', 'resource' => floatval($value),
-            default => null,
-        };
-    }
-
-    protected function fromObject(object $value): ?float
-    {
-        if ($value instanceof BackedEnum) {
-            return floatval($value->value);
+        if (\is_float($value)) {
+            return $value;
         }
 
-        $resolved = $this->resolveMethods($value, ['__toFloat', 'toFloat']);
+        if (\is_null($value)) {
+            return null;
+        }
 
-        return is_float($resolved)
-            ? $resolved
-            : null;
+        if (\is_object($value)) {
+            if ($value instanceof BackedEnum) {
+                return \floatval($value->value);
+            }
+
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            if (\is_float($resolved)) {
+                return $resolved;
+            }
+
+            return null;
+        }
+
+        if (\is_bool($value)) {
+            return \floatval($value);
+        }
+
+        if (\is_string($value)) {
+            return \floatval($value);
+        }
+
+        if (\is_int($value)) {
+            return \floatval($value);
+        }
+
+        if (\is_resource($value)) {
+            return \floatval($value);
+        }
+
+        return null;
     }
 }

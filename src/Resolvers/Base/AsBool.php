@@ -12,26 +12,33 @@ class AsBool implements BoolResolver
 {
     use ResolvesMethods;
 
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toBool', 'toBool'];
+
     public function resolve(mixed $value): ?bool
     {
-        return match (gettype($value)) {
-            'boolean' => $value,
-            'NULL' => null,
-            'object' => $this->fromObject($value),
-            default => boolval($value),
-        };
-    }
-
-    protected function fromObject(object $value): ?bool
-    {
-        if ($value instanceof BackedEnum) {
-            return boolval($value->value);
+        if (\is_bool($value)) {
+            return $value;
         }
 
-        $resolved = $this->resolveMethods($value, ['__toBool', 'toBool']);
+        if (\is_null($value)) {
+            return null;
+        }
 
-        return is_bool($resolved)
-            ? $resolved
-            : boolval($value);
+        if (\is_object($value)) {
+            if ($value instanceof BackedEnum) {
+                return \boolval($value->value);
+            }
+
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            if (\is_bool($resolved)) {
+                return $resolved;
+            }
+
+            return \boolval($value);
+        }
+
+        return \boolval($value);
     }
 }

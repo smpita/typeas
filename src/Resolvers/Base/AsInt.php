@@ -12,26 +12,49 @@ class AsInt implements IntResolver
 {
     use ResolvesMethods;
 
+    /** @var list<string> */
+    protected const OBJECT_METHODS = ['__toInteger', '__toInt', 'toInteger', 'toInt'];
+
     public function resolve(mixed $value): ?int
     {
-        return match (gettype($value)) {
-            'integer' => $value,
-            'boolean', 'string', 'double', 'resource' => intval($value),
-            'object' => $this->fromObject($value),
-            default => null,
-        };
-    }
-
-    protected function fromObject(object $value): ?int
-    {
-        if ($value instanceof BackedEnum) {
-            return intval($value->value);
+        if (\is_int($value)) {
+            return $value;
         }
 
-        $resolved = $this->resolveMethods($value, ['__toInteger', '__toInt', 'toInteger', 'toInt']);
+        if (\is_null($value)) {
+            return null;
+        }
 
-        return is_int($resolved)
-            ? $resolved
-            : null;
+        if (\is_object($value)) {
+            if ($value instanceof BackedEnum) {
+                return \intval($value->value);
+            }
+
+            $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
+
+            if (\is_int($resolved)) {
+                return $resolved;
+            }
+
+            return null;
+        }
+
+        if (\is_bool($value)) {
+            return \intval($value);
+        }
+
+        if (\is_string($value)) {
+            return \intval($value);
+        }
+
+        if (\is_float($value)) {
+            return \intval($value);
+        }
+
+        if (\is_resource($value)) {
+            return \intval($value);
+        }
+
+        return null;
     }
 }
