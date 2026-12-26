@@ -6,18 +6,19 @@ namespace Smpita\TypeAs\Concerns\Resolvers\Object;
 
 trait ResolvesMethods
 {
+    /** @var array<class-string, array<string, bool>> */
+    private array $callableMethodsCache = [];
+
     /**
-     * @param  iterable<string>  $methods
+     * @param  array<string>  $methods
      */
-    public function resolveMethods(object $value, iterable $methods): mixed
+    public function resolveMethods(object $value, array $methods): mixed
     {
         foreach ($methods as $method) {
-            if (\method_exists($value, $method) && \is_callable([$value, $method])) {
-                $resolved = $value->{$method}();
+            $resolved = $this->resolveMethod($value, $method);
 
-                if (! \is_null($resolved)) {
-                    return $resolved;
-                }
+            if ($resolved !== null) {
+                return $resolved;
             }
         }
 
@@ -26,7 +27,11 @@ trait ResolvesMethods
 
     public function resolveMethod(object $value, string $method): mixed
     {
-        if (\method_exists($value, $method) && \is_callable([$value, $method])) {
+        $class = \get_class($value);
+        $callable = $this->callableMethodsCache[$class][$method]
+            ??= \method_exists($value, $method) && \is_callable([$value, $method]);
+
+        if ($callable) {
             return $value->{$method}();
         }
 

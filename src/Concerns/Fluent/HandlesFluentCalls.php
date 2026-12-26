@@ -73,23 +73,7 @@ trait HandlesFluentCalls
         |StringResolver
         |null $resolver
     ): self {
-        match (true) {
-            \is_null($resolver) => $this->config()->resolvers = null,
-            $resolver instanceof ArrayResolver
-                => $this->config()->resolvers()->setArrayResolver($resolver),
-            $resolver instanceof BoolResolver
-                => $this->config()->resolvers()->setBoolResolver($resolver),
-            $resolver instanceof ClassResolver
-                => $this->config()->resolvers()->setClassResolver($resolver),
-            $resolver instanceof FilterBoolResolver
-                => $this->config()->resolvers()->setFilterBoolResolver($resolver),
-            $resolver instanceof FloatResolver
-                => $this->config()->resolvers()->setFloatResolver($resolver),
-            $resolver instanceof IntResolver
-                => $this->config()->resolvers()->setIntResolver($resolver),
-            $resolver instanceof StringResolver
-                => $this->config()->resolvers()->setStringResolver($resolver),
-        };
+        $this->config()->setResolver($resolver);
 
         return $this;
     }

@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace Smpita\TypeAs\Concerns\Resolvers\Base;
 
-use Smpita\TypeAs\Concerns\Resolvers\HandlesResolverRegistration;
 use Smpita\TypeAs\Concerns\ThrowsTypeAsResolutionExceptions;
+use Smpita\TypeAs\Config\Resolvers;
 use Smpita\TypeAs\Contracts\ArrayResolver;
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
 
 trait ResolvesArrays
 {
-    use HandlesResolverRegistration;
     use ThrowsTypeAsResolutionExceptions;
+
+    private ArrayResolver $arrayResolver;
 
     /**
      * @template TValue
@@ -42,7 +43,7 @@ trait ResolvesArrays
      */
     public function array(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): array
     {
-        $resolver ??= $this->resolvers()->arrayResolver();
+        $resolver ??= $this->arrayResolver ??= Resolvers::arrayResolver();
 
         return $resolver->resolve(value: $value)
             ?? ($wrap !== false
@@ -72,7 +73,7 @@ trait ResolvesArrays
      */
     public function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {
-        $resolver ??= $this->resolvers()->arrayResolver();
+        $resolver ??= $this->arrayResolver ??= Resolvers::arrayResolver();
 
         return $resolver->resolve(value: $value)
             ?? ($wrap !== false

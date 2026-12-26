@@ -32,9 +32,11 @@ class AsArray implements ArrayResolver
         if (\is_object($value)) {
             $resolved = $this->resolveMethods($value, static::OBJECT_METHODS);
 
-            return \is_array($resolved)
-                ? $resolved
-                : null;
+            if (\is_array($resolved)) {
+                return $resolved;
+            }
+
+            return null;
         }
 
         return null;

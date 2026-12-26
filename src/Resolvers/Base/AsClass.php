@@ -16,8 +16,10 @@ class AsClass implements ClassResolver
      */
     public function resolve(string $class, mixed $value): ?object
     {
-        return $value instanceof $class
-            ? $value
-            : null;
+        if ($value instanceof $class) {
+            return $value;
+        }
+
+        return null;
     }
 }

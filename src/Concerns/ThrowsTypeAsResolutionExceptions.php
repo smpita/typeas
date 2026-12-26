@@ -22,10 +22,10 @@ trait ThrowsTypeAsResolutionExceptions
      */
     protected function throwResolutionException(mixed $value, TypeAsResolver $resolver): never
     {
-        $type = is_object($value) ? get_class($value) : gettype($value);
-        $classname = basename(str_replace('\\', '/', $resolver::class));
+        $type = \is_object($value) ? \get_class($value) : \gettype($value);
+        $classname = \basename(\str_replace('\\', '/', $resolver::class));
 
-        $message = sprintf($this->getThrowMessage(), $type, $classname);
+        $message = \sprintf($this->getThrowMessage(), $type, $classname);
         $exception = $this->getThrowException();
 
         throw new ($exception ?? TypeAsResolutionException::class)($message);
@@ -53,7 +53,7 @@ trait ThrowsTypeAsResolutionExceptions
 
     public function setThrowException(?string $exception = null): self
     {
-        if (is_null($exception) || is_a($exception, TypeAsResolutionException::class, true)) {
+        if (\is_null($exception) || \is_a($exception, TypeAsResolutionException::class, true)) {
             $this->throwException = $exception;
 
             return $this;
