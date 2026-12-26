@@ -25,10 +25,10 @@ trait ResolvesArrays
      * @return (TValue is array
      *     ? TValue
      *     : (TWrap is false
-     *         ? (TDefault is array
-     *             ? TDefault
-     *             : (TValue is object
-     *                 ? array<array-key, mixed>
+     *         ? (TValue is object
+     *             ? array<array-key, mixed>
+     *             : (TDefault is array
+     *                 ? TDefault
      *                 : never))
      *         : (TValue is null
      *             ? (TDefault is array
@@ -61,7 +61,7 @@ trait ResolvesArrays
      * @return (TValue is array
      *     ? TValue
      *     : (TWrap is false
-     *         ? TDefault
+     *         ? array<array-key, mixed>|null
      *         : (TValue is null
      *             ? (TDefault is array
      *                 ? TDefault
