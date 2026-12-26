@@ -8,6 +8,10 @@ use Smpita\TypeAs\Concerns\Instance\HandlesTypeFactory;
 use Smpita\TypeAs\Contracts\ArrayResolver;
 use Smpita\TypeAs\Exceptions\TypeAsResolutionException;
 
+/**
+ * @phpstan-import-type ArrayReturn from \Smpita\TypeAs\Support\ArrayShape
+ * @phpstan-import-type NullableArrayReturn from \Smpita\TypeAs\Support\ArrayShape
+ */
 trait ForwardsArray
 {
     use HandlesTypeFactory;
@@ -20,21 +24,7 @@ trait ForwardsArray
      * @param  TValue  $value
      * @param  TDefault  $default
      * @param  TWrap  $wrap
-     * @return (TValue is array
-     *     ? TValue
-     *     : (TWrap is false
-     *         ? (TDefault is array
-     *             ? TDefault
-     *             : (TValue is object
-     *                 ? array<array-key, mixed>
-     *                 : never))
-     *         : (TValue is null
-     *             ? (TDefault is array
-     *                 ? TDefault
-     *                 : array{})
-     *             : (TValue is object
-     *                 ? array<array-key, mixed>
-     *                 : array{TValue}))))
+     * @return ArrayReturn
      *
      * @throws TypeAsResolutionException
      */
@@ -51,17 +41,7 @@ trait ForwardsArray
      * @param  TValue  $value
      * @param  TDefault  $default
      * @param  TWrap  $wrap
-     * @return (TValue is array
-     *     ? TValue
-     *     : (TWrap is false
-     *         ? TDefault
-     *         : (TValue is null
-     *             ? (TDefault is array
-     *                 ? TDefault
-     *                 : array{})
-     *             : (TValue is object
-     *                 ? array<array-key, mixed>
-     *                 : array{TValue}))))
+     * @return NullableArrayReturn
      */
     public static function nullableArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver = null, ?bool $wrap = true): ?array
     {

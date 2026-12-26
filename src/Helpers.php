@@ -30,10 +30,10 @@ function type(mixed $value): NonNullable
  * @return (TValue is array
  *     ? TValue
  *     : (TWrap is false
- *         ? (TDefault is array
- *             ? TDefault
- *             : (TValue is object
- *                 ? array<array-key, mixed>
+ *         ? (TValue is object
+ *             ? array<array-key, mixed>
+ *             : (TDefault is array
+ *                 ? TDefault
  *                 : never))
  *         : (TValue is null
  *             ? (TDefault is array
@@ -61,7 +61,7 @@ function asArray(mixed $value, ?array $default = null, ?ArrayResolver $resolver 
  * @return (TValue is array
  *     ? TValue
  *     : (TWrap is false
- *         ? TDefault
+ *         ? array<array-key, mixed>|null
  *         : (TValue is null
  *             ? (TDefault is array
  *                 ? TDefault
