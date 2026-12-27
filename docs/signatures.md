@@ -5,7 +5,7 @@
 #### Conventions
 
 - Non-nullable methods throw `\Smpita\TypeAs\Exceptions\TypeAsResolutionException` when the value cannot be resolved.
-- Nullable methods never throw; they return `null` instead.
+- Nullable methods never throw `TypeAsResolutionException`; they return `null` instead.
 - Providing a `default` suppresses throwing: the default is returned when the value cannot be resolved.
 - Resolvers signal failure by returning `null`. Non-nullable methods convert that into a throw; nullable methods and defaults pass it through.
 - Backed enums resolve through their backing value (`$enum->value`), cast to the target type, during `bool`, `filterBool`, `float`, `int`, and `string` resolution.
@@ -104,8 +104,8 @@ onError(?string $message = null, ?string $exception = null): self
 make(?\Smpita\TypeAs\Fluent\TypeConfig $config = null): NonNullable
 asArray(): array
 asBool(): bool
-asFilterBool(): bool
 asClass(string $class): object
+asFilterBool(): bool
 asFloat(): float
 asInt(): int
 asString(): string
@@ -117,8 +117,8 @@ asString(): string
 make(?\Smpita\TypeAs\Fluent\TypeConfig $config = null): Nullable
 asArray(): ?array
 asBool(): ?bool
-asFilterBool(): ?bool
 asClass(string $class): ?object
+asFilterBool(): ?bool
 asFloat(): ?float
 asInt(): ?int
 asString(): ?string
